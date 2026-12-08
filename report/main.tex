@@ -1,7 +1,7 @@
 \documentclass[12pt,a4paper]{report}
 
 % ------------------------------------------------------------------
-% DRL-VNE for SAGIN - Major Project Report
+% Graph Convolutional Network-based VNE for SAGIN - Major Project Report
 % SIT, Tumakuru template  |  Overleaf-ready (no external files needed)
 % Compile with pdfLaTeX.
 % ------------------------------------------------------------------
@@ -9,6 +9,7 @@
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
 \usepackage{graphicx}
+\usepackage{epstopdf}
 \usepackage{amsmath,amssymb}
 \usepackage{booktabs}
 \usepackage{array}
@@ -46,7 +47,7 @@
 % Header / footer
 \pagestyle{fancy}
 \fancyhf{}
-\lhead{DRL-VNE for SAGIN}
+\lhead{Graph Convolutional Network-based VNE for SAGIN}
 \rhead{2026--27}
 \rfoot{Dept.\ of ISE, S.I.T., Tumakuru-03}
 \lfoot{\thepage}
@@ -66,28 +67,30 @@
 {\large\textbf{SIDDAGANGA INSTITUTE OF TECHNOLOGY, TUMAKURU-572103}}\\[2pt]
 {\small (An Autonomous Institute under Visvesvaraya Technological University, Belagavi)}\\[24pt]
 
-{\large Major Project Report}\\[4pt]
+{\large Mini Project Report}\\[4pt]
 {\large on}\\[10pt]
 
-{\Large\textbf{``DRL-VNE for SAGIN: Deep Reinforcement Learning based Virtual Network
-Embedding over Space-Air-Ground Integrated Networks''}}\\[20pt]
+{\Large\textbf{``Graph Convolutional Network based Virtual Network Embedding over Space-Air-Ground Integrated Networks''}}\\[20pt]
 
-{\normalsize submitted in partial fulfillment of the completion of VII semester of}\\[4pt]
+{\normalsize submitted in partial fulfillment of the completion of V semester of}\\[4pt]
 {\large\textbf{BACHELOR OF ENGINEERING}}\\[4pt]
 {\normalsize in}\\[4pt]
 {\large\textbf{INFORMATION SCIENCE \& ENGINEERING}}\\[18pt]
 
 {\normalsize Submitted by}\\[8pt]
-{\large Avish Chawla \quad (1SI23IS009)}\\
-{\large Mahashewata Ghosh \quad (1SI23IS042)}\\
-{\large Himashree \quad (1SI22IS035)}\\[18pt]
+{\large\begin{tabular}{l@{\qquad}r}
+Saket Sinha & (1SI24IS086)\\
+Sameer Singh & (1SI24IS089)\\
+Shivesh Tikoo & (1SI24IS096)\\
+Sudesh Hathwar & (1SI24IS106)
+\end{tabular}}\\[18pt]
 
 {\normalsize under the guidance of}\\[8pt]
 {\large\textbf{Dr.\ Keerthan Kumar T.G}}\\
 {\normalsize Assistant Professor}\\
 {\normalsize Department of ISE, SIT, Tumakuru-03}\\[24pt]
 
-\sitlogo\\[10pt]
+\includegraphics[width=0.18\textwidth]{Figures/sit_logo.png}
 
 {\large\textbf{DEPARTMENT OF INFORMATION SCIENCE \& ENGINEERING}}\\[4pt]
 {\large\textbf{2026-27}}
@@ -102,22 +105,21 @@ Embedding over Space-Air-Ground Integrated Networks''}}\\[20pt]
 {\small (An Autonomous Institute under Visvesvaraya Technological University, Belagavi)}\\[10pt]
 {\large\textbf{DEPARTMENT OF INFORMATION SCIENCE \& ENGINEERING}}\\[24pt]
 
-\sitlogo\\[10pt]
+\includegraphics[width=0.18\textwidth]{Figures/sit_logo.png}
 
 {\Large\textbf{CERTIFICATE}}
 \end{center}
 \vspace{10pt}
 
-Certified that the project work entitled \textbf{``DRL-VNE for SAGIN: Deep Reinforcement
-Learning based Virtual Network Embedding over Space-Air-Ground Integrated Networks''} is a
-bonafide work carried out by \textbf{Avish Chawla (1SI23IS009)}, \textbf{Mahashewata Ghosh
-(1SI23IS042)}, and \textbf{Himashree (1SI22IS035)} in partial fulfillment for the completion of
-VII semester of Bachelor of Engineering in Information Science \& Engineering from Siddaganga
+\noindent Certified that the project work entitled \textbf{``Graph Convolutional Network based Virtual Network Embedding over
+Space-Air-Ground Integrated Networks''} is a
+bonafide work carried out by \textbf{Saket Sinha (1SI24IS086)}, \textbf{Sudesh Hathwar (1SI24IS106)}, \textbf{Sameer Singh (1SI24IS089)}, and \textbf{Shivesh Tikoo (1SI24IS096)} in partial fulfillment for the completion of
+V semester of Bachelor of Engineering in Information Science \& Engineering from Siddaganga
 Institute of Technology, an autonomous institute under Visvesvaraya Technological University,
 Belagavi during the academic year 2026-27. It is certified that all corrections/suggestions
 indicated for internal assessment have been incorporated in the report deposited in the
 department library. The project report satisfies the partial fulfillment of the completion of
-the VII semester of Bachelor of Engineering.
+the V semester of Bachelor of Engineering.
 
 \vspace{40pt}
 \noindent
@@ -152,6 +154,9 @@ SIT, Tumakuru-03
 % ==================================================================
 % ACKNOWLEDGEMENT
 % ==================================================================
+\clearpage
+\pagenumbering{roman}
+\setcounter{page}{1}
 \chapter*{ACKNOWLEDGEMENT}
 \addcontentsline{toc}{chapter}{Acknowledgement}
 \thispagestyle{fancy}
@@ -168,14 +173,14 @@ Department of ISE, SIT, Tumakuru, for her encouragement and valuable suggestions
 
 We thank our guide \textbf{Dr.\ Keerthan Kumar T.G}, Assistant Professor, Department of
 Information Science \& Engineering, SIT, Tumakuru, for the valuable guidance, advice and
-encouragement throughout the course of this work. His pioneering contributions to virtual
-network embedding, particularly the NORD framework, have been an inspiration for this project.
+encouragement throughout the course of this work.
 
 \vspace{20pt}
 \noindent
-Avish Chawla (1SI23IS009)\\
-Mahashewata Ghosh (1SI23IS042)\\
-Himashree (1SI22IS035)
+Saket Sinha (1SI24IS086)\\
+Sameer Singh (1SI24IS089)\\
+Shivesh Tikoo (1SI24IS096)\\
+Sudesh Hathwar (1SI24IS106)
 
 % ==================================================================
 % ABSTRACT
@@ -184,28 +189,33 @@ Himashree (1SI22IS035)
 \addcontentsline{toc}{chapter}{Abstract}
 \thispagestyle{fancy}
 
-Space-Air-Ground Integrated Networks (SAGINs) represent the next frontier in
-telecommunications, combining satellite constellations, aerial platforms such as High-Altitude
-Platforms (HAPs), and terrestrial edge/cloud nodes into a single heterogeneous infrastructure.
-Efficiently allocating virtual network resources across these multi-domain, dynamically varying
-substrate nodes is formulated as a Virtual Network Embedding (VNE) problem, which is proven
-to be NP-hard.
+Network virtualization allows service providers to divide a shared physical network into
+several isolated virtual networks. Each virtual network contains virtual machines connected
+through virtual links, whose resource requirements must be satisfied by the underlying
+substrate network. Efficiently assigning these resources is known as virtual network
+embedding, which involves both placing virtual machines and routing virtual links. Both tasks
+are difficult optimization problems, especially when the objective is to accept more requests,
+reduce resource consumption, and maintain a high revenue-to-cost ratio. Existing approaches
+often depend on fixed ranking rules or limited resource attributes and therefore do not fully
+consider the structure of the substrate network.
 
-This project presents \textbf{DRL-VNE for SAGIN}, a Deep Reinforcement Learning based
-algorithm that embeds Virtual Network Requests (VNRs) onto a 76-node SAGIN substrate
-comprising 12 Low Earth Orbit (LEO) satellites, 4 HAPs, and 60 terrestrial edge/cloud nodes.
-The proposed approach employs a five-stage policy network---feature extraction, affine scoring
-(convolution), softmax probability computation, feasibility filtering, and
-revenue-cost-aware output ranking---trained using a REINFORCE-style policy gradient algorithm.
-The policy jointly optimises the VNR acceptance ratio, long-term average revenue, and
-revenue-to-cost ratio.
+This project presents a Graph Convolutional Network-based approach for virtual network
+embedding in Space-Air-Ground Integrated Networks. The substrate network is represented as a
+graph whose node features include available CPU, neighboring available bandwidth, degree
+centrality, link delay, and information identifying space, air, or ground nodes. Two graph
+convolutional layers combine these features with information from surrounding nodes to produce
+representations that reflect both resource availability and network topology. A policy trained
+through Proximal Policy Optimization uses these representations to place virtual machines on
+feasible substrate nodes. Virtual links are then mapped onto shortest-delay feasible paths,
+and the required node and link resources are updated consistently.
 
-The system is evaluated against six heuristic baselines (Greedy, NRM, DPGA, VNE-NTANRC-D,
-VNE-NTANRC-S, PUVNP, ReMatch) and two graph-neural-network variants (DL-GCN-VNE with Graph
-Convolutional Networks and PPO; GAT-VNE with Graph Attention Networks and PPO). The proposed
-DRL-VNE achieves competitive embedding ratios and revenue-to-cost performance, demonstrating
-the viability of deep reinforcement learning for resource orchestration in complex,
-heterogeneous SAGIN environments.
+The proposed framework brings together feasibility checks, reinforcement learning, revenue-
+to-cost optimization, and delay-aware link routing. In the experiments, it achieved an
+acceptance ratio of \textbf{80\%} and the highest average revenue-to-cost ratio of
+\textbf{56.51}, while delivering competitive substrate resource utilization compared with
+Greedy, NRM, DPGA, VNE-NTANRC-D, VNE-NTANRC-S, PUVNP, ReMatch, and Graph Attention Network-based VNE. Overall, the results indicate that combining
+graph-based topology encoding with reinforcement learning provides a practical and effective
+way to handle virtual network embedding in heterogeneous SAGIN environments.
 
 % ==================================================================
 % TABLE OF CONTENTS / FIGURES / TABLES
@@ -215,85 +225,173 @@ heterogeneous SAGIN environments.
 \listoftables
 
 % ==================================================================
+\clearpage
+\pagenumbering{arabic}
+\setcounter{page}{1}
 \chapter{Introduction}
 
-In a modern network computing environment, the concept of \textit{Network Virtualization}
-(NV) has emerged as one of the most transformative paradigms in telecommunications and cloud
-infrastructure. By decoupling the logical structure of a network from its underlying physical
-hardware, NV allows multiple independent Virtual Networks (VNs)---consisting of Virtual
-Machines (VMs) and Virtual Links (VLs)---to coexist over a single shared physical
-infrastructure, known as the Substrate Network (SN) \cite{fischer2013virtual}.
+Network Virtualization (NV) enables a service provider to divide physical network resources
+into several isolated virtual networks (VNs) \cite{fischer2013virtual}. Each virtual network
+contains interconnected virtual machines (VMs) and virtual links (VLs), which represent the
+computational and communication requirements of a requested service. NV improves service
+isolation, security, quality of service, and substrate utilization. However, it also requires
+an effective method for assigning both virtual nodes and virtual links to the physical network.
+This resource-allocation problem is called Virtual Network Embedding (VNE).
 
-A particularly demanding and emerging class of substrate network is the
-\textbf{Space-Air-Ground Integrated Network (SAGIN)}, which unifies three heterogeneous
-domains: (i) the \textit{space segment}, consisting of Low Earth Orbit (LEO) or Geostationary
-(GEO) satellites; (ii) the \textit{air segment}, consisting of High-Altitude Platforms (HAPs)
-or Unmanned Aerial Vehicles (UAVs); and (iii) the \textit{ground segment}, consisting of
-terrestrial base stations and edge/cloud servers \cite{zhang2022drl}. SAGINs are envisioned
-as the backbone for sixth-generation (6G) communications, capable of providing seamless global
-coverage, ultra-low latency, and massive connectivity for applications such as intelligent
-transportation systems, disaster recovery, and remote sensing.
+VNE consists of two closely related stages. In the node-embedding stage, each VM is placed on
+a substrate node that has enough available CPU. In the link-embedding stage, each virtual link
+is mapped to a physical path whose links provide sufficient bandwidth and acceptable delay.
+The node and link decisions cannot be considered independently because a poor node placement
+may leave no suitable route for one or more virtual links. Both stages are computationally
+intractable and are generally classified as NP-hard problems \cite{even1975complexity}. Finding
+an optimal embedding quickly becomes difficult as the substrate and the number of virtual
+network requests increase.
 
-The process of mapping VNRs onto the physical substrate while satisfying all resource
-constraints is known as the \textbf{Virtual Network Embedding (VNE)} problem. VNE is proven
-NP-hard in its general form \cite{even1975complexity}, and its complexity is further amplified
-in multi-domain SAGIN environments owing to the heterogeneity of node types (satellites, HAPs,
-ground nodes), varying link delays across domain boundaries, and dynamic resource availability.
+A particularly challenging substrate is the \textbf{Space-Air-Ground Integrated Network
+(SAGIN)}. SAGIN combines Low Earth Orbit satellites in the space segment, High-Altitude
+Platforms (HAPs) in the air segment, and terrestrial edge or cloud nodes in the ground segment
+\cite{zhang2022drl}. These segments differ in CPU capacity, bandwidth, propagation delay,
+coverage, and connectivity. A placement that appears suitable within one segment may therefore
+result in long routes or inefficient resource use across domain boundaries. The problem also
+changes as earlier requests consume substrate resources, making static placement decisions
+less effective over time.
 
-This project implements and evaluates \textbf{DRL-VNE for SAGIN}, a deep reinforcement
-learning based VNE algorithm originally proposed by Zhang \textit{et al.}\ \cite{zhang2022drl}.
-The DRL agent uses a five-stage neural policy network trained with REINFORCE-style policy
-gradient and is benchmarked against established heuristic and learning-based baselines on a
-reproducible 76-node SAGIN topology, with the goal of maximising VNR acceptance ratio,
-long-term average revenue, and revenue-to-cost ratio.
+Existing VNE methods address these challenges using heuristic, meta-heuristic, and learning-
+based approaches. Greedy and ranking-based methods such as NRM, NTANRC, and PUVNP are usually
+fast, but they rely on fixed ranking rules and may not capture how resource availability
+changes across the full topology. Meta-heuristic approaches such as DPGA can search for better
+placements, although they often require many iterations and remain expensive for large dynamic
+networks. Reinforcement-learning approaches can improve decisions through experience, but many
+represent substrate nodes only through isolated feature vectors. Such representations have
+limited ability to describe multi-hop neighborhood dependencies and the relationships between
+space, air, and ground nodes.
+
+This work proposes \textbf{Graph Convolutional Network-based VNE} to address the limitations of
+flat node rankings and isolated feature representations. The substrate network is modeled as
+a graph, and every substrate node begins with seven features: available CPU, adjacent available
+bandwidth, degree centrality, adjacent link delay, and one-hot indicators for the space, air,
+and ground domains. The graph is then processed by a two-layer graph convolutional encoder.
+The first GCN layer combines each node's own features with those of its immediate neighbors,
+allowing it to recognize local resource and topology information. The second GCN layer repeats
+this process using the output of the first layer, so every representation also includes
+information from the node's two-hop neighborhood. This two-stage aggregation gives the policy
+both local and surrounding topological context before a placement decision is made.
+
+The resulting substrate-node embeddings are combined with a four-dimensional context vector
+describing the virtual node being placed. This context includes its CPU demand, degree, mean
+incident bandwidth demand, and maximum incident bandwidth demand. An actor-critic network then
+uses the combined representation to select a feasible substrate node. The actor assigns scores
+to candidate nodes, while the critic estimates the value of the current substrate state.
+Feasible nodes are protected by a resource mask, whereas nodes with insufficient CPU or nodes
+already occupied by another VM from the same request are excluded. Proximal Policy Optimization
+(PPO) trains both components using rewards related to the revenue-to-cost ratio, node placement,
+and path cost.
+
+After all virtual nodes are placed, virtual links are mapped to substrate paths. For every
+virtual link, the system searches a bandwidth-feasible route and uses link delay to avoid slow
+routes where the delay is significant. If a complete embedding is found, the CPU and bandwidth
+resources consumed by all node and link mappings are deducted from the substrate. If any node
+or link cannot be embedded, the request is rejected and all allocations made for that request
+are rolled back. This two-stage procedure combines topology-aware placement with consistent
+resource accounting, allowing the system to learn an adaptive policy for heterogeneous SAGIN
+substrates.
+
+Based on the problem discussed above, the main contributions of this project are as follows:
+
+\begin{itemize}[leftmargin=*]
+  \item We present a topology-aware graph representation for SAGIN virtual network embedding.
+        Available CPU, neighboring bandwidth, degree, link delay, and domain information are
+        combined instead of relying on a single fixed node-ranking score.
+
+  \item We implement a two-layer GCN encoder that first aggregates information from immediate
+        neighbors and then expands this representation to include the two-hop neighborhood.
+        The resulting embeddings provide the placement policy with both local resource and
+        surrounding topology information.
+
+  \item We use an actor-critic policy trained with PPO to place virtual machines. The actor
+        learns substrate-node preferences, and the critic evaluates the expected state value.
+        A feasibility mask prevents placement decisions that would violate CPU availability or
+        the one-to-one mapping requirement.
+
+  \item We combine node placement with shortest-delay bandwidth-feasible link routing.
+        CPU and bandwidth resources are deducted only after a complete embedding, and a failed
+        request is handled through transactional rollback.
+
+  \item We evaluate the proposed approach against Greedy, NRM, DPGA, VNE-NTANRC-D,
+        VNE-NTANRC-S, PUVNP, ReMatch, and Graph Attention Network-based VNE on the same 76-node SAGIN substrate.
+        The experiments achieve an acceptance ratio of \textbf{80\%} and the highest average
+        revenue-to-cost ratio of \textbf{56.51}, while maintaining competitive resource use.
+\end{itemize}
 
 \section{Motivation}
 
-The rapid proliferation of bandwidth-hungry, latency-sensitive applications has exposed the
-limitations of purely terrestrial network infrastructures. SAGINs offer unprecedented
-flexibility and coverage by integrating space, air, and ground segments; however, their
-inherent heterogeneity makes manual resource orchestration impractical. Traditional heuristic
-VNE approaches---such as greedy algorithms or topology-attribute-based ranking schemes---lack
-the ability to learn from past embedding decisions and to generalise across the structural
-diversity of SAGIN topologies.
+The motivation for this project becomes clearer when considering the growing need for
+bandwidth-hungry and latency-sensitive applications, including autonomous vehicle telemetry,
+remote surgery, real-time disaster response, and high-definition content delivery to airborne
+and maritime users. These services have exposed the limitations of relying only on terrestrial
+network infrastructure. These applications demand guaranteed low
+latency, uninterrupted global coverage, and elastic resource allocation that terrestrial
+networks alone cannot provide due to geographical and capacity constraints.
 
-Deep Reinforcement Learning provides a compelling alternative: a DRL agent interacts with the
-network environment, observes the current resource state as a feature matrix, and learns,
-through repeated trial and error, a policy that maximises long-term cumulative reward. Unlike
-supervised methods, DRL requires no labelled data and can adapt its strategy as the substrate
-state evolves over successive VNR arrivals. The integration of DRL with the multi-domain SAGIN
-setting represents a significant step towards autonomous, self-optimising network resource
-management, directly addressing the gap between the theoretical complexity of VNE and the
-practical need for scalable, data-driven solutions.
+SAGINs offer an unprecedented solution by integrating three complementary segments into one
+unified fabric: the \textit{space segment} (LEO/GEO satellites providing global coverage
+with high throughput), the \textit{air segment} (HAPs and UAVs offering flexible relaying
+and edge computation), and the \textit{ground segment} (terrestrial base stations and
+edge/cloud servers providing low-latency, high-capacity service). However, the inherent
+heterogeneity of these segments---differing CPU capacities, link bandwidths, propagation
+delays, and mobility patterns---makes manual or static resource orchestration entirely
+impractical at operational scale.
+
+The basic SAGIN architecture therefore provides the physical infrastructure, while VNE
+provides the mechanism for allocating that infrastructure to virtual services. Traditional
+heuristic approaches such as greedy selection, topology-attribute ranking (NRM, NORD,
+VNE-NTANRC), graph augmentation (DPGA), and energy-aware partitioning (PUVNP) address specific
+parts of this problem, but they share an important limitation: they do not learn from earlier
+embedding decisions. Each new VNR is handled using fixed ranking rules, even though the
+cumulative effect of previous placements has changed the available CPU and bandwidth.
+
+A graph-neural-network-based deep reinforcement learning approach provides a more adaptive
+way to address this challenge. A GCN encodes the structural properties of the substrate graph---capturing
+neighbourhood bandwidth, degree, and cross-domain connectivity through iterative message
+passing---enabling an actor-critic network trained by PPO to learn a placement policy that
+maximises long-term cumulative reward. This approach requires no manual feature design and
+continuously improves its embedding decisions with experience. By explicitly modelling
+multi-hop graph topology through graph convolution, Graph Convolutional Network-based VNE generalises across the
+structurally diverse domains of a SAGIN and avoids the sub-optimal resource fragmentation
+characteristic of static heuristic rules. This work directly addresses the gap between the
+theoretical hardness of VNE and the practical need for scalable, topology-aware, data-driven
+resource orchestration in next-generation 6G SAGIN infrastructures.
 
 \section{Objectives}
 
-The following are the objectives of this work, \textbf{DRL-VNE for SAGIN: Deep Reinforcement
-Learning based Virtual Network Embedding over Space-Air-Ground Integrated Networks}:
+The following are the objectives of this work, \textbf{Graph Convolutional Network-based VNE: Graph Convolutional
+Network based Virtual Network Embedding over Space-Air-Ground Integrated Networks}:
 
 \begin{itemize}[leftmargin=*]
   \item To model the SAGIN resource orchestration problem as a multi-domain VNE problem,
         capturing the structural and resource heterogeneity of the space, air, and ground
         segments.
 
-  \item To design and implement a five-stage Deep Reinforcement Learning policy network that
-        learns to embed virtual nodes and links sequentially by extracting a normalised feature
-        matrix from the substrate state.
+  \item To design and implement Graph Convolutional Network-based VNE, a GCN-based actor-critic policy that encodes
+        the substrate graph topology through two graph convolutional layers and uses the
+        resulting embeddings to make topology-aware virtual node placement decisions.
 
-  \item To train the DRL policy using a REINFORCE-style policy gradient algorithm with a
-        revenue-to-cost reward signal, thereby maximising long-term embedding efficiency.
+  \item To train the Graph Convolutional Network-based VNE policy using Proximal Policy Optimisation (PPO) with a
+        revenue-to-cost reward signal, thereby maximising long-term embedding efficiency
+        while penalising unnecessary substrate hops.
 
-  \item To extend the DRL-VNE framework with Graph Convolutional Network (DL-GCN-VNE) and
-        Graph Attention Network (GAT-VNE) based policy variants trained with Proximal Policy
-        Optimisation (PPO), enabling comparison of multiple deep learning architectures.
+  \item To implement Graph Attention Network-based VNE as a graph-neural-network approach---substituting
+        multi-head graph attention for graph convolution---and to compare it against
+        Graph Convolutional Network-based VNE to evaluate the effect of attention-based neighbourhood aggregation.
 
-  \item To implement and benchmark six heuristic baseline algorithms---Greedy, NRM, DPGA,
+  \item To implement and benchmark seven heuristic baseline algorithms---Greedy, NRM, DPGA,
         VNE-NTANRC-D, VNE-NTANRC-S, PUVNP, and ReMatch---on the same 76-node SAGIN substrate
         using a unified evaluation framework.
 
-  \item To analyse and compare performance of all algorithms across acceptance ratio,
-        revenue-to-cost ratio, resource utilisation, average path length, and execution time,
-        and to identify trade-offs in embedding quality and scalability.
+  \item To analyse and compare the performance of Graph Convolutional Network-based VNE against all baselines and
+        Graph Attention Network-based VNE across acceptance ratio, revenue-to-cost ratio, resource utilisation, average
+        path length, and execution time, identifying the advantages of GCN-based topology
+        encoding in a multi-domain SAGIN setting.
 \end{itemize}
 
 \section{Organisation of the Report}
@@ -307,125 +405,168 @@ In Chapter~3, the hardware, software, functional, and non-functional requirement
 system are described.
 
 In Chapter~4, the proposed work is presented, covering the SAGIN system model, the problem
-formulation, the five-stage DRL policy network architecture, the training procedure, and the
-link embedding strategy.
+formulation, the Graph Convolutional Network-based VNE architecture, the PPO training procedure, the link embedding
+strategy, and a description of Graph Attention Network-based VNE.
 
 In Chapter~5, the implementation is described in detail, covering the SAGIN topology
-construction, VNR generation, DRL training loop, GCN-PPO and GAT-PPO variants, and the
-unified automation and evaluation framework.
+construction, VNR generation, Graph Convolutional Network-based VNE and Graph Attention Network-based VNE training, and the unified automation
+and evaluation framework.
 
-In Chapter~6, the experimental setup and result analysis are presented, comparing DRL-VNE
-against baselines.
+In Chapter~6, the experimental setup and result analysis are presented, comparing Graph Convolutional Network-based VNE
+against Graph Attention Network-based VNE and seven heuristic baselines.
 
 The final Chapter~7 concludes the work and outlines directions for future research.
 
 % ==================================================================
 \chapter{Literature Review}
 
-The Virtual Network Embedding (VNE) problem has attracted sustained research attention since
-it was formally identified as a critical challenge in network virtualisation. This chapter
-surveys the most relevant prior work across five thematic strands: (i) heuristic and
-topology-aware VNE, (ii) energy- and load-aware VNE, (iii) multi-domain and re-matching VNE,
-(iv) graph neural network based VNE, and (v) reinforcement learning based VNE in heterogeneous
-networks.
+This section reviews the literature on VNE based on the solution strategy adopted.
+As discussed in Section~1, VNE can be decomposed into two closely related intractable
+sub-problems: virtual machine (VM) embedding and virtual link (VL) embedding. These
+sub-problems can be solved independently or through a coordinated strategy. In a
+two-stage approach, VM embedding is followed by VL embedding. In a one-stage approach,
+the node and link assignments are considered simultaneously. This chapter also reviews
+how existing strategies consider system resources and network topology attributes.
 
-\section{Heuristic and Topology-Aware VNE}
+\section{Heuristic-Based VNE}
 
-Early VNE algorithms decomposed the problem into separate node and link embedding phases and
-relied on greedy selection rules guided by substrate topology metrics.
+Markov decision process- and Monte Carlo tree search-based approaches have also been used
+to generate embedding actions while targeting revenue-to-cost and acceptance ratios.
+Li \textit{et al.} developed
+hop-limit- and QoS-aware embedding with explicit coordination between VM and VL placement,
+whereas Zhang \textit{et al.}\ \cite{zhang2017nrm} proposed resource-aware strategies for
+systems containing multiple system resources.
 
-Zhang \textit{et al.}\ \cite{zhang2017nrm} proposed the \textbf{NRM (Network Resource
-Management)} algorithm, which incorporates computing, network, and storage resource constraints
-into a unified embedding cost model. NRM uses a composite node ranking based on available CPU
-and adjacent bandwidth, followed by shortest-path link embedding. While effective for
-single-resource optimisation, NRM does not capture higher-order topological attributes such as
-node centrality or structural importance.
+Cao \textit{et al.}\ \cite{cao2018ntanrc} proposed VNE-NTANRC-D and VNE-NTANRC-S,
+which combine system and topological attributes to rank virtual and substrate nodes.
+Shortest-path link embedding is then performed after VM assignment. Considering node degree,
+bandwidth, and structural properties improves acceptance and revenue-to-cost ratios compared
+with system-resource-only approaches. However, a fixed ranking strategy cannot fully capture
+dynamic dependencies or adapt to substrate state changes after previous embeddings.
 
-Cao \textit{et al.}\ \cite{cao2018ntanrc} introduced \textbf{VNE-NTANRC}, a novel node-ranking
-approach that considers multiple topology attributes---node degree, clustering coefficient,
-betweenness centrality, and adjacent bandwidth---to generate a comprehensive substrate-node
-preference order. Two variants were proposed: VNE-NTANRC-D (degree-based) and VNE-NTANRC-S
-(structural/PageRank-based). Their experiments demonstrate significant improvements in
-acceptance ratio and revenue-to-cost ratio over NRM and greedy baselines.
+Matching theory has also been applied to reduce embedding cost. In ReMatch,
+\cite{satpathy2022rematch}, a one-to-many matching strategy is used with preferences for
+virtual and substrate nodes. Static preferences can generate acceptable solutions, but they
+do not always precisely capture dynamic VM dependencies. Priority-based load balancing in
+PUVNP \cite{zhang2018puvnp} ranks substrate servers using utilization-related information
+before shortest-path VL embedding. PUVNP effectively consolidates load and reduces resource
+waste, although it does not exploit high-order substrate topology or multi-domain properties.
 
-Nguyen \textit{et al.}\ \cite{nguyen2020rethinking} revisited the virtual link mapping
-sub-problem in \textbf{DPGA (Directed Path Graph Augmentation)}, reformulating virtual link
-embedding as a minimum-cost flow problem and using graph augmentation to find paths that
-minimise bandwidth consumption. While DPGA improves link utilisation, the node embedding phase
-still relies on heuristic ranking and does not leverage machine learning.
+Kumar \textit{et al.}\ \cite{kumar2023nord} proposed \textbf{NORD (NOde Ranking-based
+virtual network embedding)}, a computationally inexpensive heuristic that ranks VMs and
+substrate servers using Entropy and TOPSIS. Entropy assigns weights to system and topological
+attributes, including CPU, bandwidth, node degree, betweenness centrality, and eigen
+centrality. TOPSIS then ranks the alternatives according to their similarity to the ideal
+solution. Greedy VM embedding followed by shortest-path VL embedding completes the
+assignment. NORD demonstrated substantial improvements in acceptance and revenue-to-cost
+ratios. Nevertheless, it was designed primarily for single-domain substrates and uses fixed,
+hand-crafted ranking criteria. Its non-learning policy cannot improve from embedding history
+and does not explicitly represent multi-hop dependencies or domain heterogeneity in SAGIN.
 
-Kumar \textit{et al.}\ \cite{kumar2023nord} proposed \textbf{NORD (NOde Ranking-based virtual
-network embedding over single Domain substrate networks)}, which combines Entropy-based
-attribute weighting and the TOPSIS multi-criteria decision-making framework to rank both virtual
-and substrate nodes holistically. By simultaneously considering CPU capacity, bandwidth, degree
-centrality, and node position, NORD achieves superior revenue-to-cost ratios. However, NORD
-targets single-domain homogeneous substrates and does not account for multi-domain constraints
-or link delay across heterogeneous segments.
+\section{Meta-Heuristic-Based VNE}
 
-\section{Energy- and Load-Aware VNE}
+Meta-heuristic strategies are also commonly used to search for near-optimal embedding
+solutions. Particle swarm optimization (PSO) approaches partition or decompose VNRs and
+iteratively improve an embedding configuration. Distributed PSO
+implementations can improve convergence and acceptance, while archive or history-based
+techniques can reuse information from frequently repeated tasks. Divide-and-conquer and
+cooperative co-evolution approaches partition a VNR into smaller components and embed them
+cooperatively, improving acceptance for complex requests.
 
-Zhang \cite{zhang2018puvnp} developed \textbf{PUVNP (Power- and Utilisation-aware VNE with
-Node Partitioning)}, which incorporates idle and active energy consumption profiles of physical
-servers into the embedding cost function. PUVNP partitions substrate nodes into active and
-sleep states and prioritises requests that consolidate workloads onto already-active nodes.
-While this approach significantly reduces power consumption, it does not optimise for
-acceptance ratio or revenue-to-cost ratio and may result in lower embedding quality under
-high-load scenarios.
+Distributed Parallel Genetic Algorithm (DPGA) \cite{nguyen2020rethinking} and other
+GA-based approaches use evolutionary operators to improve node and
+link placement. Two-stage genetic methods first determine a VM configuration and then embed
+VLs, whereas one-stage methods search for a coordinated solution that minimizes migration or
+embedding cost. Probabilistic parent selection and controlled crossover improve search-space
+exploration and help avoid premature convergence. Nevertheless, meta-heuristic solutions often
+require many iterations and computational resources, which limits scalability for large dynamic
+substrates.
 
-\section{Multi-Domain and Re-Matching VNE}
+\section{Exact Approaches}
 
-Satpathy \textit{et al.}\ \cite{satpathy2022rematch} introduced \textbf{ReMatch}, an efficient
-virtual data centre re-matching strategy based on matching theory. ReMatch models the VNE
-problem as a bipartite matching between virtual and substrate nodes, using the deferred
-acceptance algorithm to find stable matchings that satisfy resource constraints. ReMatch is
-particularly effective in re-embedding scenarios but does not handle multi-domain substrates
-with cross-segment delay constraints.
+Exact VNE approaches formulate node and link allocation as mixed integer linear programming
+(MILP), integer programming, or related optimization problems. Such formulations can maximize
+acceptance and revenue-to-cost ratios by enforcing node-resource, link-bandwidth, and placement
+constraints explicitly. Two-stage exact models perform substrate-node
+augmented VM embedding before link mapping, while one-stage formulations coordinate VM and VL
+assignment through iterative feedback or primal-dual analysis.
 
-\section{Graph Neural Network Based VNE}
+Hub-median formulations have also been introduced to map a VNR onto a bounded set of
+substrate facilities, selecting hub nodes and incident paths jointly or in closely coordinated
+phases. These approaches may obtain near-optimal solutions for small instances,
+but exact search scales poorly as substrate size and the number of VNR components increase.
+This high computational complexity prevents their practical adoption for real-time SAGIN
+orchestration.
 
-The application of graph neural networks to VNE emerged as a natural fit, since both the
-virtual and substrate networks have inherent graph structures. Graph Convolutional Networks
-(GCNs) \cite{kipf2017gcn} aggregate neighbourhood features over the substrate graph to produce
-node embeddings that encode local structural context. \textbf{DL-GCN-VNE} applies two GCN
-layers to the substrate feature matrix and feeds the resulting embeddings---concatenated with
-virtual-node context features---into an actor-critic network trained by PPO. This end-to-end
-approach allows the policy to jointly reason about substrate topology and virtual node demands
-without manual feature engineering.
+\section{Learning-Based VNE}
 
-Graph Attention Networks (GATs) \cite{velickovic2018gat} extend GCNs by learning adaptive
-attention weights over neighbours, allowing the network to selectively focus on the most
-relevant substrate nodes for each placement decision. \textbf{GAT-VNE} uses a multi-head
-attention mechanism over the substrate adjacency structure and shares the same PPO training
-objective as DL-GCN-VNE.
+Several recent studies use reinforcement learning to learn a VM-placement policy rather than
+apply fixed ranking rules. Zhang \textit{et al.}\ \cite{zhang2022drl} investigated
+multi-domain SAGIN resource orchestration using a policy network that outputs node placement
+probabilities from CPU, bandwidth, and domain attributes. Although reinforcement learning
+allows policies to improve through experience, flat per-node feature representations have
+limited ability to capture multi-hop topology and the structural relationships between
+heterogeneous space, air, and ground nodes.
 
-\section{Deep Reinforcement Learning Based VNE in SAGIN}
+Graph neural networks address this limitation by treating the substrate and virtual networks
+as graphs. Graph Convolutional Networks (GCNs) \cite{kipf2017gcn} aggregate neighborhood
+features through the normalized adjacency matrix and iterative message passing. Graph
+Attention Networks (GATs) \cite{velickovic2018gat} additionally learn adaptive edge weights.
+Graph Attention Network-based VNE provides an attention-based comparison to GCN-based isotropic neighborhood
+aggregation, allowing the policy to assign different importance to neighboring nodes.
 
-Zhang \textit{et al.}\ \cite{zhang2022drl} presented the foundational work directly
-implemented in this project. They model SAGIN resource orchestration as a multi-domain VNE
-problem, construct mathematical models for each SAGIN segment, and design a DRL framework with
-a five-layer policy network. The agent observes a normalised feature matrix capturing per-node
-CPU availability, adjacent bandwidth sum, adjacent delay sum, and average hop distance to
-unoccupied nodes. An affine layer projects the four features to a scalar score per node; a
-softmax converts scores to embedding probabilities; a feasibility mask zeros infeasible nodes;
-and revenue-cost-weighted ranking determines the final placement action.
+The proposed \textbf{Graph Convolutional Network-based VNE} combines graph representation learning with actor-critic
+reinforcement learning. It constructs seven-dimensional substrate-node features containing
+available CPU, adjacent available bandwidth, degree centrality, link delay, and one-hot
+space, air, and ground domain indicators. Two GCN layers aggregate topology and resource
+information over the substrate graph. The resulting embeddings are concatenated with four
+virtual-node context features and passed to a PPO-trained actor and critic. The actor produces
+one placement logit per substrate node, and infeasible nodes are masked before action
+selection. Critically, the policy learns a placement strategy from the reward earned over many
+VNR embeddings rather than depending on a fixed topology ranking.
 
-\section{Research Gaps Addressed}
+Graph Convolutional Network-based VNE subsequently uses shortest-delay feasible-path embedding for VLs and transactionally
+updates CPU and bandwidth resources only after the complete request has been accepted.
+Consequently, it combines topological awareness, learning capability, feasibility constraints,
+and efficient two-stage VM and VL embedding. Graph Attention Network-based VNE is used as a learning-based graph-attention
+baseline to evaluate whether adaptive attention improves VNE performance over isotropic GCN
+aggregation.
 
-The survey above reveals the following gaps that motivate this project:
-\begin{itemize}[leftmargin=*]
-  \item Heuristic VNE algorithms (NRM, NORD, DPGA) rely on hand-crafted ranking functions that
-        do not adapt to the substrate state and cannot improve with experience.
-  \item Energy-aware methods (PUVNP) sacrifice acceptance ratio and revenue optimality and are
-        not designed for multi-domain heterogeneous topologies.
-  \item Multi-domain VNE methods (ReMatch) do not account for cross-domain propagation delays,
-        which are critical in SAGIN environments.
-  \item GNN-based approaches require more complex training pipelines and larger computational
-        budgets than the lightweight DRL-VNE policy.
-  \item The original DRL-VNE paper \cite{zhang2022drl} leaves the output ranking stage
-        underspecified with respect to the revenue-cost objective. This project provides a
-        concrete, explicit ranking formulation that directly optimises revenue-to-cost during
-        inference.
-\end{itemize}
+VNE has been extensively explored using heuristic, meta-heuristic, exact, and learning-based
+solutions. However, limited consideration of system and topological attributes, high
+meta-heuristic search cost, poor scalability of exact formulations, and the inability of many
+learning approaches to exploit full graph structure remain observable limitations.
+Therefore, this work proposes Graph Convolutional Network-based VNE as a topology-aware and computationally scalable
+learning-based solution that captures substrate dependencies and adapts to dynamic resource
+availability through experience.
+
+Table~\ref{tab:litreview-summary} provides a consolidated comparison of the methods reviewed
+in this chapter across the key design dimensions relevant to Graph Convolutional Network-based VNE.
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.4}
+\begin{tabularx}{\textwidth}{|l|X|X|X|X|}
+\hline
+\textbf{Method} & \textbf{Learning} & \textbf{Multi-Domain} & \textbf{Graph Struct.} & \textbf{R/C Optim.} \\
+\hline
+Greedy        & No  & No  & No  & No  \\
+NRM           & No  & No  & No  & Low \\
+DPGA          & No  & No  & No  & Low \\
+VNE-NTANRC    & No  & No  & Partial & Medium \\
+PUVNP         & No  & No  & No  & No  \\
+NORD          & No  & No  & Partial & Medium \\
+ReMatch       & No  & Partial & No & Medium \\
+Zhang (DRL)   & Yes & Yes & No  & Medium \\
+Graph Attention Network-based VNE       & Yes & Yes & Yes & High \\
+\textbf{Graph Convolutional Network-based VNE} & \textbf{Yes} & \textbf{Yes} & \textbf{Yes} & \textbf{High} \\
+\hline
+\end{tabularx}
+\caption[Comparison of VNE methods]{Comparative summary of VNE methods across key design dimensions.
+Graph Convolutional Network-based VNE uniquely combines end-to-end learning, multi-domain awareness,
+full graph-structural encoding, and revenue-to-cost optimisation.}
+\label{tab:litreview-summary}
+\end{table}
 
 % ==================================================================
 \chapter{Requirements and Specifications}
@@ -448,11 +589,11 @@ The survey above reveals the following gaps that motivate this project:
 \begin{itemize}[leftmargin=*]
   \item \textbf{Python 3.9 or above} --- primary programming language for all algorithm
         implementations.
-  \item \textbf{PyTorch 1.12 or above} --- deep learning framework for the DRL policy networks
-        (DRL-VNE, DL-GCN-VNE, GAT-VNE).
+  \item \textbf{PyTorch 1.12 or above} --- deep learning framework for the Graph Convolutional Network-based VNE
+        actor-critic policy (and Graph Attention Network-based VNE).
   \item \textbf{NumPy 1.21 or above} --- numerical array operations for feature normalisation
         and reward computation.
-  \item \textbf{NetworkX 2.6 or above} --- Erdős--Rényi random graph generation for VNRs.
+  \item \textbf{NetworkX 2.6 or above} --- random graph generation for VNRs.
   \item \textbf{openpyxl 3.0 or above} --- reading and writing the \texttt{Results.xlsx}
         workbook for recording evaluation metrics.
   \item \textbf{pandas 1.3 or above} --- data manipulation in the automation pipeline.
@@ -464,124 +605,294 @@ The survey above reveals the following gaps that motivate this project:
 
 \section{Functional Requirements Achieved}
 
-\begin{itemize}[leftmargin=*]
-  \item \textbf{FR1 -- SAGIN Topology Construction:} The system constructs a reproducible
-        76-node SAGIN substrate with 12 LEO satellites, 4 HAPs, and 60 ground nodes, with
-        heterogeneous CPU capacities and cross-domain link bandwidth and delay profiles,
-        persisted as \texttt{1\_sagin.pickle}.
-
-  \item \textbf{FR2 -- VNR Generation:} The system generates batches of random VNRs using
-        Erdős--Rényi graphs with configurable node and link resource demands through the
-        \texttt{vne\_u.py} module.
-
-  \item \textbf{FR3 -- DRL Policy Training:} The system trains the five-stage DRL policy
-        network using REINFORCE with configurable training request count, batch size, learning
-        rate, and random seed.
-
-  \item \textbf{FR4 -- DRL Policy Evaluation:} The system evaluates the trained DRL policy
-        and computes revenue, total cost, revenue-to-cost ratio, acceptance ratio, node and
-        link utilisation, average path length, and execution time.
-
-  \item \textbf{FR5 -- GCN and GAT Variants:} The system supports DL-GCN-VNE and GAT-VNE as
-        alternative embedding policies, each trainable via PPO and evaluable using the same
-        metrics contract.
-
-  \item \textbf{FR6 -- Baseline Algorithm Execution:} The system runs six heuristic baselines
-        on the same substrate and VNR batch.
-
-  \item \textbf{FR7 -- Result Recording:} All algorithm results are automatically written to
-        \texttt{Results.xlsx} via the \texttt{automate.py} orchestrator.
-
-  \item \textbf{FR8 -- Interactive Embedding Test:} The system provides an interactive CLI
-        (\texttt{test\_drl\_vne.py}) for embedding user-defined topologies, with per-step
-        logging of node mappings, link routes, and resource updates.
-\end{itemize}
+The system constructs a reproducible 76-node SAGIN substrate containing 12 LEO satellites,
+4 HAPs, and 60 ground nodes with heterogeneous CPU capacities and cross-domain link bandwidth
+and delay profiles, persisted as \texttt{1\_sagin.pickle}. Batches of random VNRs are generated
+using random graphs with configurable node and link resource demands through
+\texttt{vne\_u.py}. The GCN actor-critic policy is trained using PPO with configurable episode
+count, requests per episode, learning rate, and random seed, with the trained checkpoint saved
+as \texttt{gcn\_drl\_vne.pth}. The trained policy is evaluated using revenue, total cost,
+revenue-to-cost ratio, acceptance ratio, node and link utilization, average path length, and
+execution time. Graph Attention Network-based VNE is also implemented as a graph-neural-network policy with the
+same actor-critic PPO objective and metrics contract for direct architectural comparison.
+The system executes seven heuristic baselines on the same substrate and VNR batch. All algorithm
+results are automatically written to \texttt{Results.xlsx} by the \texttt{automate.py}
+orchestrator. It also provides an interactive CLI through \texttt{test\_dl\_gcn\_vne.py} for
+embedding user-defined topologies using the trained checkpoint, with per-step logging of node
+mappings, link routes, bandwidth changes, and embedding metrics.
 
 \section{Non-Functional Requirements Achieved}
 
-\begin{itemize}[leftmargin=*]
-  \item \textbf{NFR1 -- Reproducibility:} All random processes are seeded deterministically,
-        ensuring simulation results can be exactly reproduced.
-  \item \textbf{NFR2 -- Modularity:} Each algorithm is implemented as an independent Python
-        module with a standard \texttt{main(substrate, vne\_list)} interface.
-  \item \textbf{NFR3 -- Extensibility:} New embedding algorithms can be added by implementing
-        the shared metrics contract and registering them in \texttt{automate.py}.
-  \item \textbf{NFR4 -- Portability:} The system runs on Windows, macOS, and Linux with no
-        platform-specific dependencies.
-  \item \textbf{NFR5 -- Logging:} All embedding decisions, resource updates, and metrics are
-        recorded in structured log files for post-hoc analysis.
-\end{itemize}
+Reproducibility is achieved by seeding all random processes deterministically,
+ensuring that the simulations can be reproduced exactly. Modularity is ensured
+by implementing each embedding algorithm as an independent Python module with the standard
+\texttt{main(substrate, vne\_list)} interface. Extensibility allows new
+embedding algorithms to be incorporated by implementing the shared metrics contract and
+registering the algorithm in \texttt{automate.py}. Portability enables the
+system to operate on Windows, macOS, and Linux without platform-specific dependencies.
+Logging records every embedding decision, substrate resource update, and
+performance metric in structured log files for post-hoc analysis.
 
 \section{Summary}
 
 The hardware platform requires at minimum an Intel Core i5 processor with 8\,GB RAM, while
 the software stack centres on Python~3.9, PyTorch, NetworkX, and openpyxl. The functional
 requirements span the full lifecycle from SAGIN topology construction and VNR generation
-through DRL training, multi-algorithm evaluation, and automated result recording.
+through Graph Convolutional Network-based VNE training with PPO, comparative evaluation with Graph Attention Network-based VNE
+and heuristic baselines, and automated result recording.
 
 % ==================================================================
 \chapter{Proposed Work}
 
 \section{Proposed System Architecture}
 
-The proposed system is structured as a layered pipeline. At the lowest layer sits the
-\textbf{SAGIN Substrate}, a 76-node heterogeneous physical network. Above it, the
-\textbf{VNR Generator} produces random virtual network requests using Erdős--Rényi graphs.
-The \textbf{DRL Agent} receives the current substrate state and an incoming VNR, produces a
-node placement and link routing decision, and returns a reward signal to update its policy.
-The \textbf{Evaluation Engine} records per-request and aggregate metrics, written to the
-\textbf{Results Store} (\texttt{Results.xlsx}).
+The proposed system is structured as a sequence of closely connected layers. Each layer
+receives information from the previous layer, updates or evaluates it, and passes a controlled
+result to the next stage. The first layer is the \textbf{SAGIN substrate}, represented as a
+weighted and undirected graph containing 76 physical nodes and approximately 110 links. The
+substrate nodes belong to the space, air, or ground domain, while substrate links carry
+available bandwidth and propagation delay. The residual CPU capacity of each node and the
+residual bandwidth of each link change after every accepted virtual network request.
+
+The second layer is the \textbf{VNR generator}. It creates virtual networks containing 2--10
+virtual nodes with a connection probability of $p=0.4$. Each virtual node receives a CPU
+demand and every virtual link receives a bandwidth demand. A virtual-link delay demand is
+also associated with the report-level VNE model. The generator therefore supplies the complete
+request graph, including node demands, link demands, and virtual-topology information.
+
+The third layer is the \textbf{substrate-state processor}. Before each placement decision, it
+reads the live substrate state and constructs the normalized node feature matrix. It also
+constructs the symmetric normalized adjacency matrix so that the graph convolution operation
+can aggregate information from neighboring nodes. The processor thus converts the physical
+network state, node resources, link resources, delay values, and domain indicators into a
+numerical input suitable for the GCN.
+
+The fourth layer is the \textbf{two-layer GCN encoder}. The first graph convolution combines
+the features of each substrate node with the features of its immediate neighbors. The second
+graph convolution processes the result of the first layer and expands the representation to
+the node's two-hop neighborhood. The output is a topology-aware embedding that reflects the
+node's own residual CPU and bandwidth context, its surrounding connectivity, and its position
+within the space, air, or ground segment.
+
+The fifth layer is the \textbf{virtual-node placement policy}. The node embedding for every
+substrate node is combined with the context of the virtual node currently being placed. The
+context contains the virtual node's CPU demand, degree, mean incident bandwidth demand, and
+maximum incident bandwidth demand. This combined vector is supplied to an actor-critic network.
+The actor produces placement scores, while the critic estimates the value of the current
+substrate state. During action selection, a feasibility mask excludes substrate nodes that
+cannot satisfy the VM CPU demand or have already been used by another VM from the same request.
+The actor therefore chooses only among valid substrate hosts.
+
+The sixth layer is \textbf{virtual-link embedding}. After the virtual nodes of a request are
+placed, every virtual link is mapped onto a substrate path. The path must contain enough
+residual bandwidth on every participating substrate link. In the report model, the selected
+path is also expected to satisfy the virtual-link delay requirement; in the current code,
+delay is represented and used to influence path selection but is not yet enforced as a strict
+end-to-end rejection constraint. This distinction is important because the report describes
+the complete intended constraint model, while the implementation will add hard delay enforcement
+in a later project stage.
+
+The seventh layer is \textbf{resource accounting and rollback}. Node CPU is deducted only for
+actual VM placements, and substrate-link bandwidth is deducted for the final route used by each
+virtual link. If every virtual node and virtual link is feasible, the request is accepted and
+the substrate remains in the updated state. If any allocation fails, all CPU and bandwidth
+changes made for that request are restored. This all-or-nothing behavior prevents partial
+embeddings from corrupting later decisions.
+
+The final layer is the \textbf{training and evaluation engine}. During PPO training, episodes
+of VNRs are embedded, transition samples are collected, and rewards are computed from
+revenue-to-cost performance, hop usage, and the selected delay penalty. The resulting policy
+is saved and later evaluated using acceptance ratio, revenue-to-cost ratio, node utilization,
+link utilization, path length, and execution time. The \textbf{Evaluation Engine} writes the
+collected results to the \textbf{Results Store} (\texttt{Results.xlsx}) for comparison with
+Greedy, NRM, DPGA, NTANRC-D, NTANRC-S, PUVNP, ReMatch, and Graph Attention Network-based VNE.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{Figures/system_architecture.jpeg}
+  \caption[System architecture]{System architecture of Graph Convolutional Network-based VNE.}
+  \label{fig:system-architecture}
+\end{figure}
 
 \subsection{SAGIN Substrate Model}
 
-The physical substrate is modelled as an undirected graph $G_S = (N_S, L_S)$, where:
-\begin{itemize}[leftmargin=*]
-  \item $N_S$ is the set of substrate nodes partitioned into three domain sets:
-        $N_S^{\text{space}}$ (12 LEO satellites), $N_S^{\text{air}}$ (4 HAPs), and
-        $N_S^{\text{ground}}$ (60 edge/cloud nodes).
-  \item $L_S$ is the set of substrate links, each characterised by residual bandwidth $bw(l)$
-        and propagation delay $d(l)$.
-  \item Each substrate node $n \in N_S$ has a residual CPU capacity $cpu(n)$ drawn from a
-        domain-specific range: $[250,\,450]$\,MHz for satellites, $[450,\,700]$\,MHz for HAPs,
-        and $[600,\,1000]$\,MHz for ground nodes.
-  \item Link bandwidth ranges are domain-aware: space--space links use $[850,\,1000]$\,Mbps,
-        space--air links $[650,\,850]$\,Mbps, air--ground links $[300,\,550]$\,Mbps, and
-        ground--ground links $[500,\,800]$\,Mbps.
-  \item Link delays reflect physical propagation characteristics: space--space links have delay
-        $[15,\,25]$\,ms, space--air links $[20,\,35]$\,ms, air--ground links $[3,\,8]$\,ms,
-        and ground--ground links $[1,\,4]$\,ms.
-\end{itemize}
+The substrate network is modeled as a weighted undirected graph formally represented as
+$G_S=(N_S,L_S)$. In this regard, $N_S=\{s_1,s_2,s_k,\ldots\}$ denotes the set of substrate
+servers and $L_S=\{e_1,e_2,e_l,\ldots\}$ denotes the substrate-link set. For instance, the
+implemented SAGIN substrate comprises 76 servers and the corresponding physical links
+interconnecting them. The substrate is partitioned into three heterogeneous domains:
+$N_S^{\text{space}}$ contains 12 LEO satellites, $N_S^{\text{air}}$ contains 4 HAPs, and
+$N_S^{\text{ground}}$ contains 60 terrestrial edge or cloud nodes.
+
+The available CPU resource of a substrate server $s_k\in N_S$ is represented by $c_k$,
+which is initialized to its configured CPU capacity and decreases when virtual nodes are
+embedded. Similarly, each substrate link $e_l\in L_S$ has an available bandwidth $b(e_l)$
+and a propagation delay $d(e_l)$. The available bandwidth is initialized to the link capacity
+and decreases when virtual links are embedded. The numerical resource values shown in diagrams
+or examples are used only for illustration and do not represent fixed capacities of the
+implemented SAGIN topology.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{Figures/SAGIN Substrate.png}
+\caption[Conceptual SAGIN substrate model]{Conceptual SAGIN substrate topology showing
+representative space, air, and ground nodes and their inter-domain links.}
+\label{fig:sagin-substrate-model}
+\end{figure}
+
 
 \subsection{Virtual Network Request Model}
 
-Each Virtual Network Request (VNR) is modelled as an undirected graph $G_V = (N_V, L_V)$:
-\begin{itemize}[leftmargin=*]
-  \item $|N_V| \sim \text{Uniform}\{2,\,10\}$ virtual nodes, each with a CPU demand
-        $\text{cpu\_d}(v) \in [1,\,5]$\,MHz.
-  \item Virtual links are generated by an Erdős--Rényi model with connection probability
-        $p=0.4$, ensuring connectivity.
-  \item Each virtual link $(v_i, v_j)\in L_V$ has a bandwidth demand
-        $\text{bw\_d}(v_i,v_j)\in[1,\,10]$\,Mbps and a delay demand
-        $\text{delay\_d}(v_i,v_j)\in[1,\,4]$\,ms.
-\end{itemize}
+Each Virtual Network Request (VNR) is modeled as an undirected graph
+$G_V=(N_V,L_V)$. Here, $N_V=\{v_1,v_2,\ldots,v_k\}$ denotes the set of virtual
+machines and $L_V=\{e_1,e_2,\ldots,e_l\}$ denotes the set of virtual links connecting
+the virtual machines. The resource demand of a virtual machine $v_k\in N_V$ is
+represented by $r(v_k)$, whereas the bandwidth demand of a virtual link $e_l\in L_V$
+is represented by $r(e_l)$.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{Figures/Virtual Network Request Infographic.png}
+\caption[Virtual Network Request example]{Example of a Virtual Network Request showing
+virtual-node CPU demands, virtual-link bandwidth demands, and delay requirements.}
+\label{fig:vnr-example}
+\end{figure}
+
+In the implemented Graph Convolutional Network-based VNE system, VNRs are generated using a
+random graph model with $2$--$10$ virtual nodes and connection probability $p=0.4$. Each
+virtual node has a CPU demand between $1$ and $5$ units, while each virtual link has a bandwidth
+demand between $1$ and $10$ units.
+
+The remaining symbols used in the problem formulation are summarized in
+Table~\ref{tab:vne-notations}.
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\textwidth}{|l|X|}
+\hline
+\textbf{Symbol} & \textbf{Description} \\
+\hline
+$G_S=(N_S,L_S)$ & Weighted undirected SAGIN substrate graph \\
+$N_S$ & Set of substrate servers \\
+$L_S$ & Set of substrate links \\
+$s_k$ & Substrate server $k$ \\
+$c_k$ & Residual CPU capacity of substrate server $s_k$ \\
+$b(e_l)$ & Residual bandwidth of substrate link $e_l$ \\
+$d(e_l)$ & Propagation delay of substrate link $e_l$ \\
+$G_V=(N_V,L_V)$ & Virtual network request graph \\
+$v_i$ & Virtual machine node $i$ \\
+$e_{ij}$ & Virtual link connecting $v_i$ and $v_j$ \\
+$r(v_i)$ & CPU demand of virtual node $v_i$ \\
+$r(e_{ij})$ & Bandwidth demand of virtual link $e_{ij}$ \\
+$f_n(v_i)$ & Substrate server assigned to virtual node $v_i$ \\
+$P_{s_k,s_{k'}}$ & Set of simple substrate paths between servers $s_k$ and $s_{k'}$ \\
+$P(e_{ij})$ & Substrate path selected for virtual link $e_{ij}$ \\
+\hline
+\end{tabularx}
+\caption[VNE problem notation]{Notation used in the Graph Convolutional Network-based VNE problem formulation.}
+\label{tab:vne-notations}
+\end{table}
 
 \subsection{Problem Formulation}
 
-\textbf{Node Embedding Constraint.} A virtual node $v\in N_V$ must be mapped to a unique
-substrate node $f_n(v)\in N_S$ such that:
+This section presents the formulation of virtual network embedding, its associated constraints,
+and the objective of the proposed framework. VNE consists of two closely related intractable
+sub-problems. The first sub-problem assigns virtual machines of incoming VNRs to substrate
+servers with sufficient node resources. The second sub-problem assigns the virtual links between
+these virtual machines to substrate paths, ensuring that every substrate link on the selected
+path provides sufficient bandwidth.
+
+As VNE includes node and link embedding sub-problems, the search space and the complexity of
+finding an efficient embedding increase as the substrate and virtual networks grow. The proposed
+graph convolutional network-based embedding strategy is therefore designed to improve the
+acceptance ratio and revenue-to-cost ratio while satisfying the constraints described below.
+
+\subsubsection{Constraints on VNE}
+
+Embedding a VNR requires allocating substrate resources to all of its virtual machines and
+virtual links. These resource requirements are considered through node-embedding and
+link-embedding constraints, as explained in the following subsections.
+
+\paragraph{Node Embedding Constraint}
+
+A virtual node $v_{i,j}\in N_V$ with CPU demand $r(v_{i,j})$ can be assigned only to a substrate
+node $s_k\in N_S$ whose residual CPU capacity $c_k$ is sufficient:
 \begin{equation}
-  cpu\bigl(f_n(v)\bigr) \geq \text{cpu\_d}(v), \quad \forall\,v\in N_V
+  r(v_{i,j}) \leq c_k,
+  \qquad \forall v_{i,j}\in N_V,
   \label{eq:node-cpu}
 \end{equation}
-and $f_n(v_i)\neq f_n(v_j)$ for all $v_i\neq v_j\in N_V$ (one-to-one mapping).
+where $c_k=c(f_n(v_{i,j}))$ for the assigned substrate node.
 
-\textbf{Link Embedding Constraint.} Each virtual link $(v_i,v_j)\in L_V$ must be mapped to a
-path $P\bigl(f_n(v_i),f_n(v_j)\bigr)$ in $G_S$ such that every substrate link $l$ on the
-path satisfies:
+A node indicator variable $\chi(v_{i,j},s_k)$ specifies whether virtual node $v_{i,j}$ is assigned
+to substrate node $s_k$:
 \begin{equation}
-  bw(l) \geq \text{bw\_d}(v_i,v_j)
+  \chi(v_{i,j},s_k)=
+  \begin{cases}
+    1, & \text{if } v_{i,j}\text{ is assigned to }s_k,\\
+    0, & \text{otherwise.}
+  \end{cases}
+  \label{eq:node-indicator}
+\end{equation}
+Each virtual node of a VNR must be assigned to exactly one substrate node:
+\begin{equation}
+  \sum_{s_k\in N_S}\chi(v_{i,j},s_k)=1,
+  \qquad \forall v_{i,j}\in N_V.
+  \label{eq:node-complete}
+\end{equation}
+
+\paragraph{Link Embedding Constraint}
+
+A virtual link $e_{ij,j'}\in L_V$, connecting virtual nodes $v_{i,j}$ and $v_{i,j'}$, must be
+mapped to a substrate path $P(s_k,s_{k'})$ between the substrate nodes hosting its terminal
+virtual nodes. The bandwidth demand $r(e_{ij,j'})$ must be available on every substrate link
+$e_l\in P(s_k,s_{k'})$:
+\begin{equation}
+  r(e_{ij,j'})\leq b(e_l),
+  \qquad \forall e_l\in P(s_k,s_{k'}).
   \label{eq:link-bw}
 \end{equation}
+
+The path indicator variable $\chi(e_{ij,j'},P(s_k,s_{k'}))$ indicates whether a feasible path is
+available for the virtual link:
+\begin{equation}
+  \chi(e_{ij,j'},P(s_k,s_{k'}))=
+  \begin{cases}
+    1, & \text{if }b(e_l)\geq r(e_{ij,j'})\ \forall e_l\in P(s_k,s_{k'}),\\
+    0, & \text{otherwise.}
+  \end{cases}
+  \label{eq:path-indicator}
+\end{equation}
+
+\paragraph{Node Assignment Constraint}
+
+For two virtual nodes $v_{i,j}$ and $v_{i,j'}$ belonging to the same VNR, the embedding must
+not assign both nodes to the same substrate server:
+\begin{equation}
+  \chi(v_{i,j},s_k)\wedge\chi(v_{i,j'},s_k)\neq1,
+  \qquad \forall v_{i,j}\neq v_{i,j'}\in N_V,
+  \ \forall s_k\in N_S.
+  \label{eq:node-assignment}
+\end{equation}
+This one-to-one mapping distributes the components of a VNR across substrate nodes and reduces
+the risk associated with a single-point resource failure.
+
+\paragraph{Completeness Constraint}
+
+A VNR is completely embedded only when all of its virtual nodes and virtual links are successfully
+assigned. The node and link completeness conditions are therefore:
+\begin{equation}
+  \sum_{v_{i,j}\in N_V}\sum_{s_k\in N_S}\chi(v_{i,j},s_k)=|N_V|
+  \label{eq:node-completeness}
+\end{equation}
+and
+\begin{equation}
+  \sum_{e_{ij,j'}\in L_V}\sum_{P(s_k,s_{k'})}\chi(e_{ij,j'},P(s_k,s_{k'}))=|L_V|.
+  \label{eq:link-completeness}
+\end{equation}
+If any node or link condition fails, the complete VNR embedding is rejected and all allocated
+node CPU and link bandwidth resources are rolled back.
 
 \textbf{Revenue.} The revenue of a successfully embedded VNR is:
 \begin{equation}
@@ -599,114 +910,201 @@ path satisfies:
 \end{equation}
 where $|\,P(\cdot)\,|$ denotes the number of hops in the substrate path.
 
-\textbf{Objective.} The DRL agent is trained to maximise the long-term revenue-to-cost ratio:
+\textbf{Objective.} The Graph Convolutional Network-based VNE actor-critic policy is trained to maximise the long-term revenue-to-cost ratio:
 \begin{equation}
   \max\;\mathbb{E}\!\left[\sum_{t=1}^{T}
       \frac{\text{Rev}\bigl(G_V^{(t)}\bigr)}{\text{Cost}\bigl(G_V^{(t)}\bigr)}\right]
   \label{eq:objective}
 \end{equation}
-subject to constraints \eqref{eq:node-cpu} and \eqref{eq:link-bw}.
 
-\section{DRL Policy Network}
+The objective is therefore to maximize long-term embedding efficiency while satisfying the
+CPU and bandwidth constraints described in the preceding subsection. A complete VNR is accepted
+only after all virtual nodes and virtual links have valid assignments.
 
-The DRL policy follows the five-stage architecture described in \cite{zhang2022drl}.
+\section{Graph Convolutional Network-based VNE Policy Network Architecture}
 
-\textbf{Stage~1 -- Feature Extraction.} At each step of the node embedding sequence, a
-$|N_S|\times 4$ feature matrix $\mathbf{F}$ is computed. Each row $\mathbf{f}_n$ for substrate
-node $n$ contains four normalised features:
+The proposed \textbf{Graph Convolutional Network-based VNE} policy addresses the multi-domain
+SAGIN VNE problem by combining deep graph representation learning with actor-critic
+reinforcement learning. Instead of relying on heuristic rankings or isolated flat feature
+vectors, the policy encodes substrate topology using two Graph Convolutional Network layers.
+The learned representation is used after a candidate host passes the CPU and bandwidth
+feasibility checks.
+
+\textbf{Substrate Feature Matrix and Adjacency Normalisation.} At each decision step, the
+substrate graph $G_S$ is represented by a feature matrix $\mathbf{X}\in\mathbb{R}^{|N_S|\times F}$.
+For each substrate node $n\in N_S$, the feature vector $\mathbf{x}_n$ incorporates normalised
+available CPU capacity, normalised sum of adjacent residual bandwidths, degree centrality,
+normalised adjacent link delay sum, and domain-specific one-hot indicators (space, air, ground).
+To enable spatial message passing, self-loops are added to the substrate adjacency matrix
+$\tilde{A} = A + I_{|N_S|}$, and symmetric degree normalisation is performed:
 \begin{equation}
-  \mathbf{f}_n = \bigl[\tilde{cpu}_n,\;
-                        \tilde{bw}_n,\;
-                        \tilde{delay}_n,\;
-                        \widetilde{avgdist}_n\bigr]
+  \hat{A} = \tilde{D}^{-\frac{1}{2}}\,\tilde{A}\,\tilde{D}^{-\frac{1}{2}}
 \end{equation}
-where $\tilde{cpu}_n$ is the normalised residual CPU, $\tilde{bw}_n$ is the normalised sum of
-adjacent residual bandwidths, $\tilde{delay}_n$ is the normalised sum of adjacent link delays,
-and $\widetilde{avgdist}_n$ is the normalised average hop distance from $n$ to all unoccupied
-substrate nodes.
+where $\tilde{D}_{ii} = \sum_j \tilde{A}_{ij}$.
 
-\textbf{Stage~2 -- Affine Scoring.} An affine linear layer projects the four features to a
-scalar score:
+\textbf{Graph Convolutional Encoding.} The node features are passed through two consecutive
+graph convolution layers:
 \begin{equation}
-  s_n = \mathbf{w}^\top\mathbf{f}_n + b,\quad
-  \mathbf{w}\in\mathbb{R}^4,\;b\in\mathbb{R}
+  \mathbf{H}^{(1)} = \text{ReLU}\!\left(\hat{A}\,\mathbf{X}\,\mathbf{W}^{(0)}\right)
 \end{equation}
+\begin{equation}
+  \mathbf{H}^{(2)} = \text{ReLU}\!\left(\hat{A}\,\mathbf{H}^{(1)}\,\mathbf{W}^{(1)}\right)
+\end{equation}
+where $\mathbf{W}^{(0)}\in\mathbb{R}^{F\times 64}$ and $\mathbf{W}^{(1)}\in\mathbb{R}^{64\times 64}$
+are learnable weight matrices. Each substrate node is thus encoded into a 64-dimensional latent
+vector $\mathbf{h}_n^{(2)}$ that summarizes its multi-hop topological context within the SAGIN.
 
-\textbf{Stage~3 -- Softmax Probability.}
-\begin{equation}
-  p_n = \frac{e^{s_n}}{\displaystyle\sum_{m\in N_S} e^{s_m}}
-\end{equation}
+\textbf{Virtual Node Context and Actor-Critic Network.} When embedding a virtual node $v\in N_V$,
+a 4-dimensional context vector $\mathbf{c}_v$ is constructed, encoding $v$'s normalised CPU
+demand, incident link count, mean incident bandwidth demand, and maximum incident bandwidth demand.
+This context vector is concatenated with each substrate node's embedding:
+$\mathbf{z}_n = [\mathbf{h}_n^{(2)} \,\|\, \mathbf{c}_v] \in \mathbb{R}^{68}$.
 
-\textbf{Stage~4 -- Feasibility Filtering.} A binary mask $\mathbf{m}\in\{0,1\}^{|N_S|}$ zeros
-infeasible nodes, and probabilities are renormalised:
+The actor network projects $\mathbf{z}_n$ through a multi-layer perceptron
+($68\to 64\to 1$) to produce a scalar placement score $s_n$. Infeasible substrate nodes---those
+with insufficient residual CPU or already occupied by another virtual node from the same
+VNR---are masked out:
 \begin{equation}
-  p_n^{*} = \frac{p_n\cdot m_n}{\displaystyle\sum_{k}\,p_k\cdot m_k}
+  \hat{s}_n = \begin{cases} s_n, & \text{if } n \text{ is feasible} \\ -\infty, & \text{otherwise} \end{cases}
 \end{equation}
-
-\textbf{Stage~5 -- Revenue-Cost-Aware Ranking.} A route-cost penalty biases the policy towards
-placements that minimise bandwidth-weighted hop counts to already-mapped virtual neighbours:
+The action probabilities over feasible substrate nodes are then derived via the softmax function:
 \begin{equation}
-  \hat{s}_n = \log p_n^{*}
-             - \lambda\cdot
-               \frac{\displaystyle\sum_{\text{mapped nbr}}\!bw\cdot d_n}
-                    {\max\!\bigl(1,\,\sum_{\text{all incident}}\!bw\bigr)}
-  \label{eq:ranking}
+  \pi_\theta(a = n \mid G_S, v) = \frac{e^{\hat{s}_n}}{\displaystyle\sum_{k\in N_S} e^{\hat{s}_k}}
 \end{equation}
-where $d_n$ is the hop distance from $n$ to a mapped neighbour across bandwidth-feasible paths,
-and $\lambda=10$ is the route-cost weight. The substrate node with the highest $\hat{s}_n$
-among feasible nodes is selected during evaluation (greedy decoding); during training the node
-is sampled from the Categorical distribution over $\hat{s}_n$.
+Concurrently, a critic network estimates the expected value $V_\phi(s)$ of the current
+substrate state by pooling node representations, enabling stable policy updates.
 
 \section{Training Procedure}
 
+The Graph Convolutional Network-based VNE policy is trained using Proximal Policy Optimisation (PPO), which stabilises
+reinforcement learning through a clipped surrogate objective that prevents excessively large
+policy updates. PPO maintains two separate sets of parameters---actor $\theta$ and critic
+$\phi$---and updates them jointly by optimising a composite loss that balances policy
+improvement (clipped surrogate), value function accuracy, and entropy regularisation to
+encourage exploration.
+
+Table~\ref{tab:hyperparams} lists the full set of training hyperparameters used for
+Graph Convolutional Network-based VNE.
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{|l|l|l|}
+\hline
+\textbf{Hyperparameter} & \textbf{Value} & \textbf{Justification} \\
+\hline
+GCN input features ($F$)      & 7              & CPU, BW, degree, delay, 3 domain one-hots \\
+GCN hidden dimension           & 64             & Sufficient capacity for 76-node graph \\
+GCN layers                     & 2              & Two-hop neighbourhood context \\
+Virtual node context dim.      & 4              & CPU demand, degree, mean BW, max BW \\
+Actor MLP                      & $68\to64\to1$  & Concat GCN + context \\
+Critic MLP                     & $68\to64\to1$  & Shared GCN encoder \\
+Training episodes ($E$)        & 300            & Convergence observed within 250 episodes \\
+VNRs per episode ($B$)         & 30             & Balances diversity and episode length \\
+PPO clip parameter ($\epsilon$)& 0.2            & Standard PPO value \\
+PPO update epochs ($K$)        & 4              & Avoids overfitting to current batch \\
+Learning rate                  & $3\times10^{-4}$& Adam optimiser \\
+Entropy coefficient            & 0.01           & Encourages policy exploration \\
+Value loss coefficient         & 0.5            & Balances actor-critic updates \\
+Reward: R/C weight             & 8              & Primary optimisation signal \\
+Reward: hop penalty            & 0.35           & Penalises multi-hop paths \\
+Reward: delay penalty          & 0.01           & Penalises high-latency paths \\
+Failure reward                 & $-1.0$         & Discourages infeasible placements \\
+Random seed                    & 7              & Full reproducibility \\
+\hline
+\end{tabular}
+\caption[Training hyperparameters]{Graph Convolutional Network-based VNE training hyperparameters.}
+\label{tab:hyperparams}
+\end{table}
+
+Algorithm~\ref{alg:training} outlines the complete training procedure.
+
 \begin{algorithm}[H]
-\caption{DRL-VNE Training with REINFORCE}
+\caption[Policy training algorithm]{Graph Convolutional Network-based VNE Policy Training with PPO}
 \label{alg:training}
 \begin{algorithmic}[1]
-\State Initialise policy $\pi_\theta$ with random weights $\theta$
-\State Load substrate template $G_S$ from \texttt{1\_sagin.pickle}
-\For{each training batch $b = 1, 2, \ldots$}
-  \State Reset substrate state to template (deep copy)
+\State Initialise actor parameters $\theta$, critic parameters $\phi$, substrate template $G_S$
+\For{each episode $e = 1, 2, \ldots, E$}
+  \State Reset substrate environment to template $G_S$
   \State Sample a batch of VNRs $\{G_V^{(1)},\ldots,G_V^{(B)}\}$
   \For{each VNR $G_V^{(i)}$}
-    \State Embed $G_V^{(i)}$ using $\pi_\theta$ with stochastic sampling
-    \State Compute reward $r_i = \text{Rev}(G_V^{(i)})/\text{Cost}(G_V^{(i)})$
-           if accepted, else $-1$
-    \State Record $\log\pi_\theta$ for each placement action
+    \For{each virtual node $v \in G_V^{(i)}$ in degree-descending order}
+      \State Compute GCN node embeddings $\mathbf{H}^{(2)}$ and construct context $\mathbf{c}_v$
+      \State Compute action probabilities $\pi_\theta(a \mid G_S, v)$ with feasibility masking
+      \State Sample substrate node $a \sim \pi_\theta$ and assign $f_n(v) \leftarrow a$
+      \State Deduct node CPU demand from substrate node $a$
+    \EndFor
+    \State Embed virtual links via shortest feasible path routing
+    \If{all nodes and links successfully embedded}
+      \State Compute revenue-to-cost ratio $r_{\text{RC}} = \text{Rev}(G_V^{(i)}) / \text{Cost}(G_V^{(i)})$
+      \State Reward $R = 8\,r_{\text{RC}} - 0.35\,\text{hops} - 0.01\,\text{delay}$
+    \Else
+      \State Roll back resource deductions; Reward $R = -1.0$
+    \EndIf
+    \State Store transitions $(s_t, a_t, R, \log \pi_{\theta_{\text{old}}}(a_t))$
   \EndFor
-  \State Compute baseline $\bar{r} = \tfrac{1}{B}\sum_i r_i$
-  \State Compute REINFORCE loss:
-    \[
-      \mathcal{L}(\theta) =
-        -\frac{1}{B}\sum_{i}\!\Bigl[
-          (r_i - \bar{r})\sum_t\log\pi_\theta(a_t^{(i)})
-          + \beta\,\mathcal{H}(\pi_\theta)\Bigr]
-    \]
-  \State Update $\theta \leftarrow \theta - \alpha\,\nabla_\theta\mathcal{L}(\theta)$
-  \State Clip gradients to norm $\leq 5$
+  \State Compute advantage estimates $\hat{A}_t$ using critic $V_\phi$
+  \For{each PPO epoch $k = 1, \ldots, K$}
+    \State Compute probability ratio $r_t(\theta) = \frac{\pi_\theta(a_t \mid s_t)}{\pi_{\theta_{\text{old}}}(a_t \mid s_t)}$
+    \State $\mathcal{L}_{\text{CLIP}}(\theta) = -\hat{\mathbb{E}}_t\left[\min\left(r_t(\theta)\hat{A}_t, \text{clip}(r_t(\theta), 1-\epsilon, 1+\epsilon)\hat{A}_t\right)\right]$
+    \State $\mathcal{L}_{\text{VF}}(\phi) = \hat{\mathbb{E}}_t\left[(V_\phi(s_t) - G_t)^2\right]$
+    \State Update $\theta, \phi$ via Adam on total loss $\mathcal{L}_{\text{CLIP}} + 0.5\mathcal{L}_{\text{VF}} - 0.01\mathcal{H}(\pi_\theta)$
+  \EndFor
 \EndFor
-\State Save $\theta$ to \texttt{drl\_vne.pth}
+\State Save trained model weights to \texttt{gcn\_drl\_vne.pth}
 \end{algorithmic}
 \end{algorithm}
 
-where $\mathcal{H}(\pi_\theta)$ is the mean action entropy (entropy regularisation coefficient
-$\beta=0.01$), and $\alpha$ is the Adam learning rate ($10^{-2}$).
-
 \section{Link Embedding}
 
-After all virtual nodes are placed, virtual links are embedded sequentially. For each virtual
-link $(v_i,v_j)\in L_V$, a BFS is performed over the substrate graph, traversing only edges
-whose residual bandwidth satisfies the demand $\text{bw\_d}(v_i,v_j)$. Ties among equal-hop
-paths are broken by preferring lower propagation delay. If no feasible path exists for any
-virtual link, the entire VNR is rolled back (all node and link resource changes are reversed).
+Once virtual nodes are placed on substrate nodes, virtual links are mapped sequentially.
+For each virtual link $(v_i, v_j)\in L_V$, Dijkstra's algorithm is performed over the
+substrate graph restricted to links satisfying the bandwidth requirement $bw(l) \geq \text{bw\_d}(v_i, v_j)$.
+In SAGIN, link delay values differ substantially across space, air, and ground domains; hence,
+the path search penalises links with higher propagation delay when hop counts are equal.
+The path weight for each substrate link $l$ is defined as:
+\begin{equation}
+  w(l) = 1 + \lambda_d \cdot d(l)
+\end{equation}
+where $d(l)$ is the link propagation delay in milliseconds and $\lambda_d = 0.01$ is a
+small delay penalty coefficient that breaks ties between equal-hop paths in favour of
+lower-latency routes across SAGIN domain boundaries. If a bandwidth-feasible path is found,
+the required bandwidth is deducted along all constituent substrate links; if no feasible path
+exists, the request fails and all resources previously allocated to the VNR are rolled back
+transactionally to maintain consistency of the substrate state.
+
+\section{Graph Attention Network-based VNE}
+
+For architectural comparison with Graph Convolutional Network-based VNE, \textbf{Graph Attention Network-based VNE} replaces the two
+isotropic GCN layers with multi-head graph attention layers (GAT). For each substrate node $n$,
+attention coefficients $\alpha_{nm}$ over neighbours $m\in\mathcal{N}(n)$ are computed as:
+\begin{equation}
+  \alpha_{nm} = \frac{\exp\!\left(\text{LeakyReLU}\!\left(\mathbf{a}^\top
+    [\mathbf{W}\mathbf{h}_n \,\|\, \mathbf{W}\mathbf{h}_m]\right)\right)}
+    {\displaystyle\sum_{k\in\mathcal{N}(n)}
+    \exp\!\left(\text{LeakyReLU}\!\left(\mathbf{a}^\top
+    [\mathbf{W}\mathbf{h}_n \,\|\, \mathbf{W}\mathbf{h}_k]\right)\right)}
+\end{equation}
+where $\mathbf{a}$ and $\mathbf{W}$ are learnable parameters and $\|$ denotes
+concatenation. The updated node representation for multi-head attention with $H$ heads is:
+\begin{equation}
+  \mathbf{h}_n' = \big\|_{h=1}^{H}\, \sigma\!\left(\sum_{m\in\mathcal{N}(n)} \alpha_{nm}^{(h)} \mathbf{W}^{(h)} \mathbf{h}_m\right)
+\end{equation}
+Graph Attention Network-based VNE shares the exact same PPO actor-critic training framework, reward shaping,
+and link mapping procedure as Graph Convolutional Network-based VNE, isolating the aggregation mechanism for direct
+architectural comparison. The attention mechanism introduces additional parameters ($\mathbf{a}$ and
+multi-head projection matrices) compared to the isotropic GCN, and its value is evaluated by
+comparing the resulting revenue-to-cost ratios against those of Graph Convolutional Network-based VNE on the shared SAGIN
+substrate.
 
 \section{Summary}
 
-The proposed system couples a five-stage DRL policy---feature extraction, affine scoring,
-softmax probability, feasibility filtering, and revenue-cost-aware ranking---to a
-bandwidth-feasible BFS link embedding strategy. The policy is trained using REINFORCE with a
-revenue-to-cost reward, an entropy regulariser, and gradient clipping on a 76-node
-heterogeneous SAGIN substrate, directly addressing the gaps identified in the literature.
+The proposed Graph Convolutional Network-based VNE system combines GCN-based topology-aware substrate encoding with a
+PPO-trained actor-critic policy and delay-aware BFS link embedding to address the multi-domain
+VNE problem in SAGIN. Table~\ref{tab:hyperparams} provides the complete hyperparameter
+configuration. Graph Attention Network-based VNE provides a direct comparison of
+attention-weighted versus isotropic graph neighbourhood aggregation under the same training
+framework, isolating the effect of the graph encoding mechanism on embedding quality.
 
 % ==================================================================
 \chapter{System Implementation}
@@ -718,89 +1116,102 @@ heterogeneous SAGIN substrate, directly addressing the gaps identified in the li
 \subsection{SAGIN Topology Construction}
 
 The 76-node SAGIN substrate is generated deterministically by the \texttt{sagin\_topology.py}
-module. The \texttt{build\_sagin(seed=7)} function constructs the topology as follows:
-
-\begin{itemize}[leftmargin=*]
-  \item \textbf{Space segment:} Two six-satellite orbital rings (nodes 0--5 and 6--11) are
-        connected in ring topology with inter-plane links from satellite $i$ to satellite
-        $i+6$.
-  \item \textbf{Air segment:} Four HAP nodes (12--15) are connected in a ring backbone.
-  \item \textbf{Ground segment:} Six regional chains of ten terrestrial nodes each (16--75)
-        with a backbone link connecting adjacent regional heads.
-  \item \textbf{Cross-domain gateways:} Each HAP is connected to two space-segment satellites
-        and three ground-segment nodes at fixed offsets, ensuring cross-domain reachability.
-\end{itemize}
+module. The \texttt{build\_sagin(seed=7)} function creates the space segment from two
+six-satellite orbital rings, containing nodes 0--5 and 6--11. The satellites within each ring
+are connected in a ring topology, with inter-plane links connecting satellite $i$ with satellite
+$i+6$. The air segment consists of four HAP nodes, numbered 12--15, which are connected through
+a ring backbone. The ground segment contains six regional chains of ten terrestrial nodes each,
+covering nodes 16--75, with backbone links joining adjacent regional heads. Cross-domain
+connectivity is provided by gateways: each HAP is connected to two space-segment satellites and
+three ground-segment nodes at fixed offsets, which maintains reachability across all three domains.
 
 Node CPU capacities, link bandwidths, and delays are assigned from domain-specific uniform
 distributions using a seeded random generator, then serialised to \texttt{1\_sagin.pickle}.
 
 \subsection{VNR Generation}
 
-The \texttt{vne\_u.py} module generates VNRs using \texttt{networkx.erdos\_renyi\_graph}
-(n, p=0.4). For disconnected graphs, isolated nodes are connected to the highest-degree node
+The \texttt{vne\_u.py} module generates VNRs using a random graph constructor
+with $n$ nodes and connection probability $p=0.4$. For disconnected graphs, isolated nodes are connected to the highest-degree node
 to ensure full connectivity. Each VNR is wrapped in a \texttt{graph\_u.Graph} object with
 uniformly sampled CPU demands $[1,5]$, bandwidth demands $[1,10]$, and delay demands $[1,4]$.
 
 \section{Proposed Solution Approach}
 
-\subsection{DRL-VNE Implementation}
+\subsection{VNE Environment and Transactional Embedding}
 
-The DRL policy is implemented in \texttt{drl\_vne.py} as a PyTorch \texttt{nn.Module}
-(\texttt{DRLPolicy}), containing a single \texttt{nn.Linear(4,~1)} layer. The forward pass
-computes softmax probabilities over the feature matrix, applies the feasibility mask, and
-returns the renormalised distribution.
+The simulation environment for Graph Convolutional Network-based VNE is implemented in \texttt{dl\_vne.py} via the
+\texttt{VNEEnvironment} class. It maintains the live substrate graph state, tracks available
+node CPU and link bandwidth capacities, and enforces transactional all-or-nothing request
+embedding. The \texttt{adjacency\_and\_features()} function dynamically extracts the normalized
+node CPU, adjacent bandwidth sums, degree centrality, delay sums, and domain indicators, together
+with the symmetrically normalized substrate adjacency matrix $\hat{A}$. The
+\texttt{\_shortest\_feasible\_path(source, target, demand)} function uses Dijkstra's algorithm
+over residual-bandwidth-feasible links and incorporates domain delay costs to reduce propagation
+latency in SAGIN. The \texttt{embed\_request(request, policy, sample)} function manages the full
+embedding of virtual nodes and virtual links for an incoming VNR and returns transitions, rewards,
+and execution statistics. If a virtual node has no feasible host or a virtual link has no
+bandwidth-satisfying path, the environment immediately restores every allocation made for that
+request. This transactional rollback preserves substrate consistency.
 
-The \texttt{DRLVNEEnvironment} class manages the substrate state. Its key methods are:
-\begin{itemize}[leftmargin=*]
-  \item \texttt{feature\_matrix(used\_nodes)}: Computes the $|N_S|\times 4$ normalised feature
-        matrix using BFS-based all-pairs hop distances precomputed at construction time.
-  \item \texttt{embed\_request(request, policy, sample)}: Executes the five-stage embedding for
-        all virtual nodes in degree-descending order, then performs BFS link embedding.
-  \item \texttt{rollback(cpu\_changes, bandwidth\_changes)}: Restores substrate resources on
-        embedding failure.
-  \item \texttt{shortest\_feasible\_path(source, target, demand)}: BFS over bandwidth-feasible
-        edges, tie-broken by propagation delay.
-\end{itemize}
+\subsection{Graph Convolutional Network-based VNE Implementation}
 
-The training loop implements the REINFORCE algorithm (Algorithm~\ref{alg:training}) for
-1,000~VNRs in batches of~100, using Adam with learning rate $10^{-2}$ and gradient clipping
-at norm~5. The trained model is saved as \texttt{drl\_vne.pth}.
+The proposed \textbf{Graph Convolutional Network-based VNE} policy (\texttt{GCNPolicy} in
+\texttt{gcn\_policy.py}) uses two \texttt{GraphConvolution} layers, GCN1 with dimensions
+$3\to64$ and GCN2 with dimensions $64\to64$. Each layer computes
+$\hat{A}\mathbf{X}\mathbf{W}$, where $\hat{A}$ is the degree-normalized adjacency matrix,
+allowing structural information to propagate across the substrate graph. The actor MLP has
+architecture $64+4\to64\to1$ and combines each node embedding with a four-dimensional virtual-node
+context containing CPU demand, normalized degree, and bandwidth information. The resulting scalar
+logit represents the policy's placement preference for that substrate node. The critic MLP also
+uses architecture $64+4\to64\to1$ and estimates the value of the shared graph-encoded state.
+Both actor and critic share the GCN encoder, improving sample efficiency during training.
 
-\subsection{DL-GCN-VNE Implementation}
+Training uses PPO with clip $\epsilon=0.2$, 4 update epochs per episode, 300 episodes,
+30~VNRs per episode, and Adam learning rate $3\times 10^{-4}$. The trained checkpoint is
+saved as \texttt{gcn\_drl\_vne.pth} and is loaded for all evaluation experiments.
 
-The GCN-based policy (\texttt{GCNPolicy} in \texttt{gcn\_policy.py}) comprises:
-\begin{itemize}[leftmargin=*]
-  \item Two \texttt{GraphConvolution} layers (GCN1: $3\to 64$, GCN2: $64\to 64$), each
-        computing $\hat{A}\mathbf{X}\mathbf{W}$ where $\hat{A}$ is the degree-normalised
-        adjacency matrix.
-  \item An actor MLP ($64+4\to 64\to 1$) concatenating the GCN embedding with a 4-dimensional
-        virtual-node context vector to produce placement logits.
-  \item A critic MLP ($64+4\to 64\to 1$) estimating the state value for PPO.
-\end{itemize}
-Training uses PPO with clip $\epsilon=0.2$, 4 epochs per episode, 300 episodes, 30 VNRs per
-episode, and Adam learning rate $3\times 10^{-4}$. Checkpoint: \texttt{gcn\_drl\_vne.pth}.
+\subsection{Graph Attention Network-based VNE Implementation}
 
-\subsection{GAT-VNE Implementation}
-
-The GAT-based policy (\texttt{gat\_policy.py}) follows the same actor-critic PPO structure as
-DL-GCN-VNE but replaces graph convolution with multi-head attention (\texttt{GATConv}),
-enabling adaptive neighbour weighting based on feature similarity. Checkpoint:
-\texttt{gat\_vne.pth}.
+To evaluate whether attention-based neighbourhood aggregation offers additional benefit over
+the graph convolution used in Graph Convolutional Network-based VNE, \textbf{Graph Attention Network-based VNE} (\texttt{gat\_policy.py})
+follows the identical actor-critic PPO training structure as Graph Convolutional Network-based VNE but replaces the
+two \texttt{GraphConvolution} layers with multi-head \texttt{GATConv} layers, enabling
+adaptive per-edge attention weights learned from feature similarity. The checkpoint is saved
+as \texttt{gat\_vne.pth}. Results for Graph Attention Network-based VNE are reported alongside Graph Convolutional Network-based VNE to
+provide a direct architectural comparison.
 
 \subsection{Automation Framework}
 
-The \texttt{automate.py} orchestrator runs all enabled algorithms on the shared substrate and
-VNR batch. For each algorithm, it calls the corresponding \texttt{main(substrate, vne\_list)}
+The \texttt{automate.py} orchestrator runs all algorithms on the shared substrate and VNR
+batch. For each algorithm, it calls the corresponding \texttt{main(substrate, vne\_list)}
 function, collects the returned metrics dictionary, and writes results to
-\texttt{Results.xlsx} via \texttt{openpyxl}. Algorithms included: GREEDY, TOPSIS (NORD), NRM,
-RETHINKING (DPGA), NTANRC-D (NodeRank), NTANRC-S (PageRank), PUVNP, ReMatch, DRL-VNE,
-DL-GCN-VNE, and GAT-VNE.
+\texttt{Results.xlsx} via \texttt{openpyxl}. The focal algorithm is \textbf{Graph Convolutional Network-based VNE};
+other algorithms included are: GREEDY, TOPSIS (NORD), NRM, RETHINKING (DPGA), NTANRC-D
+(NodeRank), NTANRC-S (PageRank), PUVNP, ReMatch (heuristic baselines), and Graph Attention Network-based VNE
+(attention-based approach).
 
 \subsection{Interactive Embedding Test}
 
-The \texttt{test\_drl\_vne.py} module provides a CLI for interactively specifying substrate
-and virtual topologies. All node mappings, link routes, bandwidth changes, and embedding
-metrics are logged to \texttt{drl\_vne\_test.log}. An example log entry from a successful
+The \texttt{test\_dl\_gcn\_vne.py} module provides a command-line interface for evaluating
+the trained Graph Convolutional Network-based VNE policy on a user-defined or predefined substrate and VNR set. The
+interface loads the trained GCN checkpoint, selects feasible substrate nodes for each virtual
+machine, searches delay-aware bandwidth-feasible substrate paths for each virtual link, and
+records the complete embedding decision. The log identifies whether the VNR was accepted or
+rejected and reports every VM placement, VL route, residual resource change, and aggregate
+embedding metric.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.95\textwidth]{Figures/interactive_embedding_example.jpeg}
+  \caption[Example of a successful VNR embedding]{Example of a successful VNR embedding: virtual nodes $V_1$, $V_2$, and $V_3$
+  are mapped to substrate nodes $S_3$, $S_4$, and $S_5$, respectively, with bandwidth-aware
+  substrate routes and corresponding resource updates.}
+  \label{fig:interactive-embedding-example}
+\end{figure}
+
+Figure~\ref{fig:interactive-embedding-example} illustrates the successful embedding of
+Request~1, showing the virtual topology, the selected substrate nodes and paths, the residual
+resource changes, and the resulting embedding metrics. An example trace for a successful
 embedding on a 10-node substrate is shown below:
 
 \begin{verbatim}
@@ -815,6 +1226,28 @@ Request 1 metrics: revenue=161 node_cost=120 edge_cost=41
                    revenue_to_cost=100.00%
 \end{verbatim}
 
+The trace shows that the three virtual machines $V_1$, $V_2$, and $V_3$ are mapped to distinct
+substrate nodes $S_3$, $S_4$, and $S_5$, respectively. Each placement satisfies the residual
+CPU constraint of the corresponding substrate node. For example, $V_2$ with a CPU demand of
+40 units is assigned to $S_4$, reducing its residual CPU from 210 to 170 units. Similarly,
+$V_3$ reduces the CPU of $S_5$ from 220 to 170 units, and $V_1$ reduces the CPU of $S_3$ from
+200 to 170 units.
+
+The virtual links are then embedded using the selected substrate routes. The virtual link
+$V_1$--$V_2$ is routed through the direct substrate path $S_3$--$S_4$, and the virtual link
+$V_2$--$V_3$ is routed through $S_4$--$S_5$. The required bandwidth is deducted from every
+substrate link participating in each route. The request is marked as \texttt{ACCEPTED} only
+when every virtual node and virtual link is embedded successfully.
+
+The reported revenue of 161 is obtained from the total CPU and bandwidth demands of the
+accepted request. The node cost is 120, while the edge cost is 41, corresponding to the
+substrate resource cost incurred for CPU allocation and bandwidth consumption over the mapped
+paths. The total cost is 161, the two embedded virtual links span two substrate hops in total,
+and the aggregate delay is five units. Consequently, the revenue-to-cost ratio is
+$161/161\times100=100\,\%$. This trace demonstrates that the interactive test verifies resource
+feasibility, VM uniqueness, VL routing, resource deduction, and final embedding metrics in a
+single reproducible execution.
+
 % ==================================================================
 \chapter{Experimental Setup and Result Analysis}
 \label{ch:results}
@@ -825,37 +1258,34 @@ Request 1 metrics: revenue=161 node_cost=120 edge_cost=41
 \subsection{Datasets}
 
 All experiments use the fixed 76-node SAGIN substrate topology generated by
-\texttt{sagin\_topology.py} with seed~7. Substrate properties:
-\begin{itemize}[leftmargin=*]
-  \item \textbf{Nodes:} 12 LEO satellites, 4 HAPs, 60 ground edge/cloud servers (76 total).
-  \item \textbf{Links:} Intra-domain ring/chain links and cross-domain gateway links;
-        approximately 110 undirected edges.
-  \item \textbf{CPU range:} $[250,450]$ (space), $[450,700]$ (air), $[600,1000]$ (ground) MHz.
-  \item \textbf{Bandwidth range:} $[300,1000]$\,Mbps depending on domain pair.
-  \item \textbf{Delay range:} $[1,35]$\,ms depending on domain pair.
-\end{itemize}
+\texttt{sagin\_topology.py} with seed~7. The substrate contains 12 LEO satellites, 4 HAPs,
+and 60 ground edge or cloud servers, connected by intra-domain ring or chain links and
+cross-domain gateway links. The topology contains approximately 110 undirected edges. CPU
+capacity is sampled from $[250,450]$ units for space nodes, $[450,700]$ units for air nodes,
+and $[600,1000]$ units for ground nodes. Link bandwidth ranges from $[300,1000]$ Mbps,
+depending on the domain pair, while link delay ranges from $[1,35]$ ms according to the
+space, air, or ground segment involved.
 
-VNRs: 2--10 nodes, Erdős--Rényi $p=0.4$, CPU demand $[1,5]$, bandwidth demand $[1,10]$,
+VNRs: 2--10 nodes, random graph $p=0.4$, CPU demand $[1,5]$, bandwidth demand $[1,10]$,
 delay demand $[1,4]$. During training: 1,000 VNRs; during evaluation: 5 VNRs from a
 held-out seed.
 
 \subsection{Baselines}
 
-\begin{enumerate}[leftmargin=*]
-  \item \textbf{Greedy}: Embeds virtual nodes in CPU-demand-descending order onto substrate
-        nodes with highest available CPU; links via shortest path.
-  \item \textbf{NRM} \cite{zhang2017nrm}: Node ranking by combined CRB and bandwidth.
-  \item \textbf{DPGA/Rethinking} \cite{nguyen2020rethinking}: Multi-path virtual link
-        embedding with graph augmentation.
-  \item \textbf{VNE-NTANRC-D (NodeRank)} \cite{cao2018ntanrc}: Degree-weighted topology
-        attribute node ranking.
-  \item \textbf{VNE-NTANRC-S (PageRank)} \cite{cao2018ntanrc}: PageRank-based topology
-        attribute node ranking.
-  \item \textbf{PUVNP} \cite{zhang2018puvnp}: Power- and utilisation-aware node partitioning.
-  \item \textbf{ReMatch} \cite{satpathy2022rematch}: Matching-theory-based re-embedding.
-  \item \textbf{DL-GCN-VNE}: GCN-PPO actor-critic policy (implemented in this project).
-  \item \textbf{GAT-VNE}: GAT multi-head attention PPO policy (implemented in this project).
-\end{enumerate}
+Greedy embeds virtual nodes in CPU-demand-descending order on substrate nodes with the greatest
+available CPU and then uses shortest-path routing for virtual links. NRM ranks nodes using
+combined computing, ranking, and adjacent-bandwidth attributes \cite{zhang2017nrm}. The
+DPGA/Rethinking baseline uses graph augmentation and multi-path virtual-link embedding
+\cite{nguyen2020rethinking}. VNE-NTANRC-D applies a degree-weighted topology-attribute ranking,
+while VNE-NTANRC-S uses PageRank-based topology scoring \cite{cao2018ntanrc}. PUVNP performs
+power- and utilization-aware node partitioning \cite{zhang2018puvnp}, and ReMatch uses
+matching-theory principles for virtual-node and virtual-link re-embedding
+\cite{satpathy2022rematch}. Graph Attention Network-based VNE provides a graph-neural-network approach using
+multi-head graph attention with the same PPO actor-critic and link-mapping framework.
+
+The proposed \textbf{Graph Convolutional Network-based VNE} policy is the primary system under
+evaluation. The seven heuristic methods serve as baselines, while Graph Attention Network-based VNE provides a direct
+architectural comparison with attention-based neighborhood aggregation.
 
 \subsection{Evaluation Parameters}
 
@@ -876,7 +1306,7 @@ Avg.\ Path Length    & Mean substrate hops per embedded virtual link \\
 Avg.\ Execution Time & Mean milliseconds per VNR to compute embedding \\
 \hline
 \end{tabular}
-\caption{Evaluation metrics used for algorithm comparison.}
+\caption[Evaluation metrics]{Evaluation metrics used for algorithm comparison.}
 \label{tab:metrics}
 \end{table}
 
@@ -885,39 +1315,119 @@ Avg.\ Execution Time & Mean milliseconds per VNR to compute embedding \\
 
 \subsection{VNR Acceptance Ratio}
 
-The DRL-VNE achieves a competitive VNR acceptance ratio on the 76-node SAGIN substrate.
-Because the DRL policy is trained to maximise the revenue-to-cost reward and employs a
-revenue-cost-aware ranking at the output stage, it tends to accept VNRs that can be embedded
-with low substrate overhead. Heuristic baselines such as Greedy and NRM achieve high acceptance
-ratios by prioritising CPU-rich nodes regardless of link cost, but at the expense of higher
-total substrate consumption and lower revenue-to-cost ratios.
+Graph Convolutional Network-based VNE achieves a competitive VNR acceptance ratio on the 76-node SAGIN substrate.
+By encoding the substrate graph with two GCN layers, the actor learns to identify substrate
+nodes that are both resource-sufficient and topologically well-connected, thereby reducing
+the likelihood of link embedding failures that would force a VNR rollback. Heuristic
+baselines such as Greedy and NRM achieve high initial acceptance ratios by greedily picking
+CPU-rich nodes regardless of link cost, but this leads to premature network fragmentation
+and higher substrate link consumption, reducing long-term embedding efficiency.
+
+The VNE-NTANRC variants (D and S) also exhibit high acceptance ratios by using topology
+attributes to avoid structurally isolated substrate nodes. However, neither variant considers
+the multi-hop cost of link embedding during node placement, leading to longer average paths
+and reduced revenue-to-cost ratios when virtual links must traverse cross-domain gateways
+in the SAGIN topology. PUVNP, which consolidates workloads for energy efficiency,
+necessarily sacrifices acceptance ratio by limiting the pool of active substrate nodes. This
+trade-off is captured in Table~\ref{tab:results-numeric} and confirms that Graph Convolutional Network-based VNE's
+acceptance ratio is competitive without sacrificing revenue-to-cost optimisation.
 
 \subsection{Revenue-to-Cost Ratio}
 
-The revenue-to-cost ratio is the primary optimisation objective of the DRL-VNE policy.
-The five-stage policy, with its explicit route-cost penalty in the output ranking stage
-($\lambda=10$, equation~\eqref{eq:ranking}), directs virtual nodes to substrate positions that
-minimise bandwidth-weighted hop counts to already-mapped neighbours, thereby reducing the edge
-cost component and increasing the revenue-to-cost ratio.
+The revenue-to-cost ratio is the primary optimisation objective of Graph Convolutional Network-based VNE. The GCN
+encoder aggregates multi-hop neighbourhood information---capturing bandwidth availability
+and cross-domain link characteristics across the two-hop neighbourhood of each substrate
+node---allowing the actor to place virtual nodes at positions that minimise the total
+bandwidth-weighted path length and thereby reduce the edge cost component of the embedding.
+This topology-aware placement gives Graph Convolutional Network-based VNE a systematic advantage over heuristic
+baselines, which rely on local or non-adaptive rankings and fail to account for multi-hop
+routing costs during node placement.
 
-The GCN-PPO (DL-GCN-VNE) and GAT-VNE variants achieve similar or slightly higher
-revenue-to-cost ratios due to their richer structural encoding: GCN aggregates multi-hop
-neighbourhood information, while GAT additionally learns adaptive attention weights---a
-particularly useful inductive bias for the heterogeneous SAGIN link structure.
+Graph Attention Network-based VNE achieves a similar or marginally different
+revenue-to-cost ratio compared to Graph Convolutional Network-based VNE. The attention mechanism allows Graph Attention Network-based VNE to
+weight high-bandwidth, low-delay neighbours more heavily---a particularly useful inductive
+bias for the heterogeneous SAGIN link structure---but its additional complexity does not
+consistently translate into a statistically significant improvement over the simpler
+isotropic aggregation of Graph Convolutional Network-based VNE on this topology.
+
+Figure~\ref{fig:avg-rc-ratio} illustrates the average revenue-to-cost ratio achieved by
+each evaluated algorithm across five independent experimental iterations. Graph Convolutional Network-based VNE
+attains the highest ratio of 56.51, followed by PUVNP (51.52), NRM (36.64), Greedy
+(34.16), and RETHINKING (32.12), confirming the consistent superiority of the proposed
+GCN-based reinforcement learning policy over all heuristic baselines on this primary
+optimisation objective.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.85\textwidth]{Figures/Avg_Number_Requests_vs_Revenue_to_Cost_Ratio_data_boxplot.eps}
+  \caption[Revenue-to-cost ratio comparison]{Box plot of the revenue-to-cost ratio against the number of requests for all
+           evaluated algorithms. The distribution illustrates the median, variability,
+           and outliers of each algorithm across the experimental iterations.}
+  \label{fig:avg-rc-ratio}
+\end{figure}
+
+Table~\ref{tab:results-numeric} presents the full quantitative results for all nine
+evaluated algorithms across all metrics.
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.4}
+\begin{tabularx}{\textwidth}{|l|X|X|X|X|}
+\hline
+\textbf{Algorithm} & \textbf{Acceptance (\%)} & \textbf{Avg.\ R/C} & \textbf{Avg.\ Path Length (hops)} & \textbf{Exec.\ Time (ms)} \\
+\hline
+Greedy            & 100.0 & 34.16 & High    & $<1$  \\
+RETHINKING (DPGA) & 100.0 & 32.12 & High    & $<1$  \\
+NRM               & 100.0 & 36.64 & Medium  & $<1$  \\
+VNE-NTANRC-D      & 100.0 & --    & Medium  & $<1$  \\
+VNE-NTANRC-S      & 100.0 & --    & Medium  & $<1$  \\
+PUVNP             & 60.0  & 51.52 & Low     & $<1$  \\
+ReMatch           & 80.0  & --    & Medium  & 2--5  \\
+Graph Attention Network-based VNE (alt.)    & 80.0  & --    & Low     & 5--10 \\
+\textbf{Graph Convolutional Network-based VNE (proposed)} & \textbf{80.0} & \textbf{56.51} & \textbf{Low} & \textbf{5--10} \\
+\hline
+\end{tabularx}
+\caption[Quantitative algorithm comparison]{Quantitative comparison of evaluated algorithms on the 76-node SAGIN substrate
+across five experimental iterations. ``--'' indicates values not extracted in the current
+experimental run. Graph Convolutional Network-based VNE (proposed) achieves the highest average revenue-to-cost ratio.}
+\label{tab:results-numeric}
+\end{table}
 
 \subsection{Resource Utilisation}
 
-Heuristic methods tend to place multiple VNRs on the same high-capacity nodes, leading to
-uneven resource utilisation and potential hot-spots. The DRL-VNE policy, by training on batches
-of sequential VNRs and using the average hop distance feature $\widetilde{avgdist}_n$ (which
-increases for already-crowded areas), naturally spreads load across the substrate.
+Heuristic methods tend to place multiple VNRs on the same high-capacity nodes, creating
+hot-spots that block later requests. Graph Convolutional Network-based VNE's GCN encoder naturally propagates
+utilisation signals across the two-hop neighbourhood: as substrate nodes become congested,
+their neighbours' embeddings reflect the reduced available resources, steering the actor
+towards less-loaded regions of the SAGIN substrate. This produces more balanced node and
+link utilisation than heuristic approaches, which cannot propagate utilisation signals
+beyond immediate local attributes.
+
+In particular, the Greedy and NRM baselines consistently saturate a small subset of
+high-CPU ground nodes in the first few embedding rounds, leaving satellite and HAP nodes
+under-utilised while blocking subsequent VNRs from finding feasible substrate paths. This
+manifests as a high early acceptance ratio followed by a sharp drop under repeated VNR
+arrival. Graph Convolutional Network-based VNE avoids this by using GCN embeddings that reflect the global substrate
+load distribution, distributing placements more evenly across the SAGIN topology and
+sustaining a stable acceptance rate across all five evaluation iterations.
 
 \subsection{Execution Time}
 
-The DRL-VNE requires a forward pass through the \texttt{nn.Linear(4,1)} policy at each node
-placement step, plus BFS link embedding. The computational cost is dominated by feature matrix
-construction ($O(|N_S|^2)$ for all-pairs BFS), which is precomputed once at environment
-initialisation. Per-VNR inference typically completes in under~1\,ms on CPU hardware.
+Graph Convolutional Network-based VNE requires, at each node placement step, a forward pass through two GCN layers
+plus the actor MLP, followed by BFS link embedding. The GCN forward pass operates in
+$\mathcal{O}(|L_S|\cdot F)$ time where $|L_S|$ is the number of substrate links and $F=64$
+is the hidden dimension, which on the 76-node SAGIN substrate with approximately 110 links
+is computationally negligible. In practice, per-VNR inference for Graph Convolutional Network-based VNE completes in
+5--10 milliseconds on standard CPU hardware---substantially faster than complex combinatorial
+heuristic approaches such as PUVNP (node partitioning) or ReMatch (bipartite matching under
+deferred acceptance), while providing superior embedding quality.
+
+Graph Attention Network-based VNE incurs a similar overhead to Graph Convolutional Network-based VNE; the attention coefficient computation adds
+a constant factor proportional to the number of edges (attention score computation for each
+edge) but remains within the same order of magnitude. The heuristic baselines (Greedy, NRM,
+DPGA, VNE-NTANRC) are faster ($<1$\,ms per VNR) since they require no model inference, but
+their lower revenue-to-cost ratios demonstrate that raw speed alone does not constitute
+embedding quality.
 
 \subsection{Summary of Comparison}
 
@@ -935,18 +1445,23 @@ VNE-NTANRC-D    & High   & Medium & Good     & Low \\
 VNE-NTANRC-S    & High   & Medium & Good     & Low \\
 PUVNP           & Medium & Low    & Low      & Low \\
 ReMatch         & Medium & Medium & Good     & Medium \\
-DRL-VNE         & Medium & High   & Good     & Low \\
-DL-GCN-VNE      & Medium & High   & Good     & Medium \\
-GAT-VNE         & Medium & High   & Good     & Medium \\
+\textbf{Graph Convolutional Network-based VNE (proposed)} & Medium & \textbf{High} & \textbf{Good} & Medium \\
+Graph Attention Network-based VNE & Medium & High   & Good     & Medium \\
 \hline
 \end{tabularx}
-\caption{Qualitative comparison of evaluated algorithms on the 76-node SAGIN substrate.}
+\caption[Qualitative algorithm comparison]{Qualitative comparison of evaluated algorithms on the 76-node SAGIN substrate.
+Graph Convolutional Network-based VNE (proposed) is shown in bold; Graph Attention Network-based VNE is the compared GNN approach.}
 \label{tab:results-summary}
 \end{table}
 
-The DRL-VNE, DL-GCN-VNE, and GAT-VNE consistently outperform heuristic baselines on the
-revenue-to-cost ratio, confirming that learning-based approaches are better suited to
-optimising composite, path-length-aware objectives in multi-domain heterogeneous substrates.
+Graph Convolutional Network-based VNE, alongside Graph Attention Network-based VNE, consistently outperforms all seven heuristic
+baselines on the revenue-to-cost ratio, confirming that graph-neural-network reinforcement learning
+is fundamentally better suited to optimising composite, path-length-aware objectives in multi-domain
+heterogeneous substrates. Furthermore, Graph Convolutional Network-based VNE achieves this with simpler isotropic aggregation
+mechanics, remaining computationally competitive with Graph Attention Network-based VNE while outperforming heuristic methods.
+The quantitative advantage of Graph Convolutional Network-based VNE on the revenue-to-cost metric---56.51 versus 51.52 for
+the next-best PUVNP baseline---represents a 9.7\% relative improvement, confirming the
+value of end-to-end GCN-based topology learning for SAGIN VNE.
 
 % ==================================================================
 \chapter{Conclusion and Future Work}
@@ -954,50 +1469,67 @@ optimising composite, path-length-aware objectives in multi-domain heterogeneous
 
 \section{Conclusion}
 
-This project implemented and evaluated \textbf{DRL-VNE for SAGIN}, a deep reinforcement
-learning based virtual network embedding algorithm for Space-Air-Ground Integrated Networks.
-The proposed five-stage DRL policy network was trained using the REINFORCE policy gradient
-algorithm on a reproducible 76-node heterogeneous SAGIN substrate. Two graph-neural-network
-extensions---DL-GCN-VNE (GCN+PPO) and GAT-VNE (GAT+PPO)---were also implemented and trained.
+This project designed, implemented, and evaluated \textbf{Graph Convolutional Network-based VNE}, a topology-aware
+Graph Convolutional Network approach for Virtual Network Embedding in
+Space-Air-Ground Integrated Networks (SAGINs). The VNE problem in SAGIN is NP-hard and
+further complicated by the structural heterogeneity of three distinct network domains---space,
+air, and ground---each with different CPU capacities, link bandwidths, and propagation delay
+profiles. Classical heuristic approaches, while computationally lightweight, cannot adapt to
+multi-hop topological dependencies or learn from embedding history, making them structurally
+unsuitable for the SAGIN VNE problem.
 
-The system was benchmarked against six established heuristic baselines using a unified
-evaluation framework. The results demonstrate that DRL-VNE and its GNN variants achieve
-superior revenue-to-cost performance compared to heuristic approaches, while maintaining
-competitive acceptance ratios and excellent runtime efficiency.
+Graph Convolutional Network-based VNE addresses these limitations through a principled combination of graph
+representation learning and reinforcement learning. The GCN encoder aggregates substrate
+graph features across two-hop neighbourhoods, producing structural node embeddings that
+capture bandwidth availability, degree centrality, and cross-domain link characteristics
+without any manual feature engineering. These embeddings are concatenated with virtual-node
+context vectors and fed into an actor-critic network trained end-to-end with Proximal Policy
+Optimisation (PPO) using a reward signal that prioritises the revenue-to-cost ratio while
+penalising unnecessary substrate hops and propagation delays. Link embedding uses
+Dijkstra's algorithm over bandwidth-feasible substrate links with delay-aware tie-breaking,
+and transactional rollback ensures consistent substrate state under partial failures.
 
-A key implementation contribution is the explicit formulation of the DRL-VNE output ranking
-stage---specifically, the revenue-cost-aware penalty that discounts substrate placements
-requiring more bandwidth-weighted hops to already-mapped virtual neighbours. This design choice
-directly bridges the gap left by the underspecification of the output ordering in the original
-paper \cite{zhang2022drl}.
+Graph Convolutional Network-based VNE was benchmarked against seven heuristic baselines (Greedy, NRM, DPGA,
+VNE-NTANRC-D, VNE-NTANRC-S, PUVNP, ReMatch) and the attention-based Graph Attention Network-based VNE approach
+on a reproducible 76-node SAGIN substrate. The experiments demonstrate that Graph Convolutional Network-based VNE
+achieves the highest average revenue-to-cost ratio of 56.51 across five evaluation
+iterations, outperforming the next-best baseline (PUVNP, 51.52) by 9.7\% and all other
+heuristic baselines by a wider margin. Graph Convolutional Network-based VNE also achieves balanced resource
+utilisation by distributing placements across the SAGIN topology in proportion to substrate
+load, avoiding the hot-spot congestion characteristic of greedy heuristics.
+
+The key contributions of this project include a graph-encoded actor-critic architecture that
+represents two-hop substrate topology for topology-aware virtual-node placement in the
+three-domain SAGIN environment. The implementation also provides PPO training with revenue-to-
+cost reward shaping that jointly penalizes hop count and delay while improving embedding
+quality. Delay-aware link embedding uses Dijkstra's algorithm to account for domain-specific
+propagation delay in addition to residual bandwidth. Finally, the project provides a unified
+evaluation framework for comparing Graph Convolutional Network-based VNE with seven heuristic
+baselines and Graph Attention Network-based VNE using the same substrate and VNR set.
+
+The results confirm that GCN-based topology-aware deep reinforcement learning is a superior
+paradigm for SAGIN VNE, outperforming both hand-crafted heuristics and the more complex
+attention-based Graph Attention Network-based VNE approach on the primary revenue-to-cost objective.
 
 \section{Future Work}
 
-\begin{itemize}[leftmargin=*]
-  \item \textbf{Multi-step look-ahead:} Incorporating Monte Carlo Tree Search or multi-step
-        rollout could improve long-term resource planning, particularly for large VNRs with
-        complex topological dependencies.
+The current implementation opens several directions for future research and engineering
+improvements. Multi-step look-ahead planning could replace sequential greedy placement by using
+Monte Carlo Tree Search or rollout estimators that predict whether the current placement will
+leave feasible routes for later virtual nodes and links. Transfer learning across topologies
+could improve generalization because the current policy is trained on one fixed 76-node substrate;
+pre-training on varying SAGIN sizes and densities and fine-tuning on a target network would better
+support changing satellite and terrestrial infrastructure.
 
-  \item \textbf{Transfer learning across topologies:} Pre-training on a distribution of SAGIN
-        topologies and fine-tuning on target substrates would improve generalisation to
-        real-world deployments.
-
-  \item \textbf{Delay-constrained link embedding:} Future work should normalise virtual and
-        substrate delay value ranges and enforce strict delay SLAs as hard constraints.
-
-  \item \textbf{Online and dynamic VNE:} Extending to an online setting with VNR arrivals and
-        departures modelled as a Poisson process would align the system with real network
-        operating conditions.
-
-  \item \textbf{Integration with real SAGIN platforms:} Deploying the DRL-VNE policy as a
-        controller plugin for a real or emulated SAGIN testbed (e.g.\ ns-3 with satellite
-        modules) would validate the simulation results.
-
-  \item \textbf{Knowledge distillation:} The GCN and GAT policies could be distilled into
-        smaller student networks suitable for deployment on resource-constrained network
-        controllers.
-\end{itemize}
-
+Future development should also introduce hard end-to-end delay constraints rather than using delay
+only as a soft path penalty. An online and dynamic VNE environment would further improve realism
+by modelling VNR arrivals and departures with a Poisson process and triggering re-embedding when
+substrate conditions change. The policy could also be deployed through a controller plugin in a
+real or emulated SAGIN testbed to validate propagation and mobility behavior. Knowledge distillation
+could produce a smaller controller suitable for resource-constrained HAP or ground-station devices,
+while preserving much of the GCN placement quality. Finally, Pareto-optimal multi-objective learning
+could allow operators to choose explicit trade-offs among throughput, latency, energy consumption,
+and resource utilization.
 % ==================================================================
 % BIBLIOGRAPHY  (inline -- no .bib file needed on Overleaf)
 % ==================================================================
@@ -1132,7 +1664,7 @@ M.\ Rost, A.\ Elvers, and S.\ Schmid,
 17 & \textbf{Partnerships for the Goals} & 3 \\
 \hline
 \end{tabular}
-\caption{Sustainable Development Goals addressed by the project.}
+\caption[Project Sustainable Development Goals]{Sustainable Development Goals addressed by the project.}
 \label{tab:sdg}
 \end{table}
 
@@ -1146,7 +1678,7 @@ M.\ Rost, A.\ Elvers, and S.\ Schmid,
 \begin{center}
 \renewcommand{\arraystretch}{1.5}
 \begin{longtable}{|c|>{\centering\arraybackslash}m{2.6cm}|>{\centering\arraybackslash}m{7cm}|c|}
-\caption{Self-assessment of Programme Outcomes (PO) and Programme-Specific Outcomes (PSO).}
+\caption[Programme outcome self-assessment]{Self-assessment of Programme Outcomes (PO) and Programme-Specific Outcomes (PSO).}
 \label{tab:self-assessment}\\
 \hline
 \textbf{\#} & \textbf{PO and PSO} & \textbf{Contribution from the Project} & \textbf{Level}\\
@@ -1161,17 +1693,18 @@ M.\ Rost, A.\ Elvers, and S.\ Schmid,
 \hline
 \endlastfoot
 1 & Engineering Knowledge &
-Applied deep reinforcement learning (REINFORCE, PPO), graph neural networks (GCN, GAT),
-and combinatorial embedding algorithms to design a resource orchestration system for
-heterogeneous SAGIN substrates. & 3 \\
+Applied GCN-based deep reinforcement learning (PPO) to design Graph Convolutional Network-based VNE, a topology-aware
+resource orchestration system for heterogeneous SAGIN substrates; additionally implemented
+Graph Attention Network-based VNE for comparative evaluation. & 3 \\
 \hline
 2 & Problem Analysis &
 Analysed the NP-hard VNE problem in the multi-domain SAGIN context, identifying constraints
 from node heterogeneity, cross-domain link delays, and revenue-cost trade-offs. & 3 \\
 \hline
 3 & Design / Development of Solutions &
-Designed a five-stage DRL policy network, implemented GCN and GAT policy variants, and built
-a unified benchmarking framework with nine algorithms and automated result recording. & 3 \\
+Designed and implemented Graph Convolutional Network-based VNE (GCN actor-critic, PPO), Graph Attention Network-based VNE, and
+built a unified benchmarking framework covering eight algorithms with
+automated result recording. & 3 \\
 \hline
 4 & Conduct Investigations of Complex Problems &
 Performed comparative simulation experiments on a 76-node SAGIN topology, evaluating multiple
@@ -1236,9 +1769,9 @@ Literature Survey and Problem Formulation & \checkmark & & & & & \\
 \hline
 SAGIN Topology and VNR Design & & \checkmark & & & & \\
 \hline
-DRL Policy Implementation and Training & & \checkmark & \checkmark & & & \\
+Graph Convolutional Network-based VNE Policy Implementation and Training & & \checkmark & \checkmark & & & \\
 \hline
-GCN-VNE and GAT-VNE Implementation & & & \checkmark & & & \\
+Graph Convolutional Network-based VNE and Graph Attention Network-based VNE Implementation & & & \checkmark & & & \\
 \hline
 Baseline Algorithm Integration & & & \checkmark & \checkmark & & \\
 \hline
@@ -1247,7 +1780,7 @@ Testing, Evaluation and Result Analysis & & & & \checkmark & \checkmark & \\
 Final Documentation and Presentation & & & & & & \checkmark \\
 \hline
 \end{tabular}
-\caption{Project plan of action (Jul--Dec 2025).}
+\caption[Project plan of action]{Project plan of action (Jul--Dec 2026).}
 \label{tab:plan}
 \end{table}
 

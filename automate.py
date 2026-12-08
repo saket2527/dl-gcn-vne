@@ -393,7 +393,7 @@ def addToExcel():
 
 def main(substrate, vne):
     tot=0
-    ls = [100]
+    ls = [50]
     for req_no in ls:
         tot += 1
         print(f"\n\treq_no: {req_no}\n")
@@ -424,9 +424,7 @@ def main(substrate, vne):
             exec_NRM(tot)
             exec_Rematch(tot)
             exec_puvnp(tot)  # PUVNP
-            exec_drl_vne(tot)  # Five-stage DRL-VNE
             exec_dl_gcn_vne(tot)  # DL-GCN-VNE
-            exec_gat_vne(tot)  # GAT-VNE
 
             if((cnt+1)%2==0):
                 print(f'\n\tFor REQUEST {req_no} ITERATION {cnt+1} COMPLETED\n\n')
